@@ -51,6 +51,9 @@ export const BLOCK_IMAGE_SIZES = {
   /** Three across the content width, so ~447px. Also the three-slot block's side stack (~403px). */
   thirdColumn: '(min-width: 768px) 450px, 100vw',
 
+  /** Six-card picks grid: a third of the column from 768px, a 96px thumbnail on phones. */
+  sixCard: '(min-width: 768px) 450px, 96px',
+
   /** Four across the content width, so ~338px. */
   quarterColumn: '(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw',
 

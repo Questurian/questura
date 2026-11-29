@@ -181,7 +181,7 @@ describe('curatedBlockRegistry', () => {
         'photo-pile': { min: 0, max: 0, default: 0 },
         'ad-slot': { min: 0, max: 0, default: 0 },
       })
-      expect(curatedBlockRegistry.get('article-grid')?.slotCounts.validCounts).toEqual([3, 4, 8])
+      expect(curatedBlockRegistry.get('article-grid')?.slotCounts.validCounts).toEqual([3, 4, 6, 8])
       expect(curatedBlockRegistry.get('featured-articles')?.slotCounts.validCounts).toEqual([
         3, 4, 5, 7, 8, 9,
       ])

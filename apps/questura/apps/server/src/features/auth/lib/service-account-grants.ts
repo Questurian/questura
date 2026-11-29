@@ -5,7 +5,7 @@ import type { ServiceAccount } from '@/payload-types'
 export const LOCATION_MANAGER_SERVICE_ACCOUNT = 'Location Manager'
 
 export type ServiceAccountCollectionOperation = 'read' | 'create' | 'update' | 'delete'
-export type ServiceAccountCapability = 'media-sets:from-source'
+export type ServiceAccountCapability = 'media-sets:from-source' | 'location-homepages:picks'
 
 type CollectionGrants = Partial<
   Record<CollectionSlug, readonly ServiceAccountCollectionOperation[]>
@@ -34,7 +34,9 @@ const SERVICE_ACCOUNT_GRANTS: Record<string, ServiceAccountGrants> = {
       // silently drops the existing gallery.
       'instagram-posts': ['read', 'create'],
     },
-    capabilities: ['media-sets:from-source'],
+    // The studio's weekly picks job (dashboard) refills a city page's
+    // six-card picks block with this key: PUT /api/location-homepages/:id/picks.
+    capabilities: ['media-sets:from-source', 'location-homepages:picks'],
   },
 }
 

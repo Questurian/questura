@@ -17,6 +17,7 @@ import { BlockSectionHeader } from '../BlockSectionHeader'
 import { BLOCK_TYPE } from '../blockType'
 import { PhoneSquareImage } from '../PhoneSquareImage'
 import { ArticleKickerLabel } from '../ArticleKickerLabel'
+import { CardDek } from '../CardDek'
 
 function getArticleTypeLabel(article: FeaturedArticleTeaser): string {
   return article.articleType ?? article.category?.name ?? 'Article'
@@ -193,6 +194,92 @@ function GridArticleCard({
   )
 }
 
+/**
+ * Six cards: the weekly picks on a city page (owner, 2026-11-28, mockup A).
+ * From 768px, three photo cards per row: photo, blue kicker, serif title,
+ * two-line dek. On phones, a list: square thumbnail beside the kicker and
+ * title, hairlines between rows. The studio's weekly job swaps the six items;
+ * the reader only sees the heading and the cards, never why a page is there.
+ */
+function SixArticleCard({
+  article,
+  isPriority,
+}: {
+  article: FeaturedArticleTeaser
+  isPriority: boolean
+}): JSX.Element {
+  const articlePath = article.articlePath ?? null
+  const hasImage = Boolean(article.imageUrl ?? article.imageUrlSquare)
+
+  return (
+    <article
+      data-six-card
+      className="city-article-card group flex min-w-0 items-center gap-4 border-b border-foreground/12 py-4 768:flex-col 768:items-stretch 768:gap-0 768:border-b-0 768:py-0"
+    >
+      <div className="city-article-image-shell relative aspect-square w-24 flex-none overflow-hidden bg-photo-placeholder 768:aspect-[3/2] 768:w-full">
+        {hasImage ? (
+          <PhoneSquareImage
+            article={article}
+            className="relative z-10 h-full w-full object-cover"
+            priority={isPriority ? EAGER_IMAGE : LAZY_IMAGE}
+            sizes={BLOCK_IMAGE_SIZES.sixCard}
+          />
+        ) : null}
+        <NavigableImageTarget href={articlePath} label={`Read ${article.title}`} />
+        {article?.hasAudio ? <AudioBadge /> : null}
+      </div>
+
+      <div className="flex min-w-0 flex-1 flex-col 768:pt-4">
+        <p className={BLOCK_TYPE.kicker}>
+          <ArticleKickerLabel label={getArticleTypeLabel(article)} />
+        </p>
+        <h3 className={`mt-1.5 768:mt-2 ${BLOCK_TYPE.titleM}`}>
+          {articlePath ? <Link href={articlePath}>{article.title}</Link> : article.title}
+        </h3>
+        <CardDek
+          excerpt={article.excerpt}
+          href={articlePath}
+          className="mt-2 max-768:!hidden"
+        />
+      </div>
+    </article>
+  )
+}
+
+function SixArticleGrid({
+  items,
+  heading,
+  subheading,
+  blockIndex,
+}: {
+  items: FeaturedArticleTeaser[]
+  heading: string | null
+  subheading: string | null
+  blockIndex: number
+}): JSX.Element {
+  return (
+    <BlockSection className="bg-background py-10 768:py-14" aria-label={heading ?? 'Article grid'}>
+      {heading ? (
+        <div className="flex items-end justify-between gap-4 border-b border-foreground/20 pb-3">
+          <h2 className={BLOCK_TYPE.sectionHeading}>{heading}</h2>
+          {subheading ? (
+            <p className={`${BLOCK_TYPE.sectionSubheading} !mt-0 text-right`}>{subheading}</p>
+          ) : null}
+        </div>
+      ) : null}
+      <div className="grid grid-cols-1 768:mt-7 768:grid-cols-3 768:gap-x-6 768:gap-y-10 1024:gap-x-7">
+        {items.map((article, index) => (
+          <SixArticleCard
+            key={getArticleKey(article, index)}
+            article={article}
+            isPriority={isPriorityImage(blockIndex, index)}
+          />
+        ))}
+      </div>
+    </BlockSection>
+  )
+}
+
 export function ArticleGridPreview({
   block,
   blockIndex,
@@ -203,6 +290,17 @@ export function ArticleGridPreview({
   const subheading = block.sectionSubheading?.trim() || null
 
   if (items.length === 0) return null
+
+  if (block.totalSlots === 6) {
+    return (
+      <SixArticleGrid
+        items={items}
+        heading={heading}
+        subheading={subheading}
+        blockIndex={blockIndex}
+      />
+    )
+  }
 
   if (block.totalSlots === 3) {
     return (

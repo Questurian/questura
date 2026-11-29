@@ -220,7 +220,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     if (slotCount === null) {
       const message =
         nextBlockType === 'article-grid'
-          ? `slotCount must be 4 or 8 for "${nextBlockType}".`
+          ? `slotCount must be 4, 6, or 8 for "${nextBlockType}".`
           : `slotCount must be an integer between ${limits.min} and ${limits.max} for "${nextBlockType}".`
       return NextResponse.json({ message }, { status: 400, headers })
     }
