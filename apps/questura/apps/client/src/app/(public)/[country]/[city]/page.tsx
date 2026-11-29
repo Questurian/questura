@@ -73,7 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `${locationLabel} — Questurian`,
-    description: `Your guide to living in ${locationLabel}. Neighborhoods, accommodations, tours, and more.`,
+    description: `Questurian's ${locationLabel} travel guides: where to stay, where to eat and drink, maps of the places worth your time, and itineraries day by day.`,
     alternates: { canonical: `/${country}/${city}` },
     openGraph: {
       type: 'website',
