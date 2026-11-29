@@ -47,3 +47,17 @@ changes in the same deploy.
 - A new field or event kind needs the privacy page changed with it.
 - To switch it off: remove `<Journey />` from the root layout and change the
   privacy page.
+
+## Amended 2026-11-28: the growth goal's countries
+
+The growth goal is Google clicks from the US, UK, Canada and Australia, so
+journeys now record readers in all four (`RECORDED_COUNTRIES`, client
+`lib/journey/eligibility.ts`, and the API's second look). Everything else
+stays: the same fields, privacy signals, data-centre networks and staff are
+left out, and the off switch works the same. A US region stays a state code
+("NY"); elsewhere the country leads ("AU-WA", "CA-ON", "GB-ENG", or "GB"
+alone), so Western Australia is not Washington. The privacy page names all
+four countries. The UK's rules on storing an id in the browser were weighed:
+the recorder is first-party, anonymous, used only to improve the site, and
+has a one-click off switch, which is the shape the UK allows for analytics
+without a consent banner.
