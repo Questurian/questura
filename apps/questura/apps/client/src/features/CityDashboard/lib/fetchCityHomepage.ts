@@ -3,6 +3,7 @@ import { publicCacheTags, publicFetchOptions } from '@/lib/cache/public-cache'
 import { LastGood, validatedAtFrom } from '@/lib/cache/lastGood'
 import { readPublicResponse } from '@/lib/cache/readPublicResponse'
 import type { CityHomepageResponse } from '../types'
+import { fetchPublic } from '@/lib/cache/fetchPublic'
 
 // Curated pages only; see lastGood.ts for why articles do not do this.
 const lastGoodHomepages = new LastGood()
@@ -25,7 +26,7 @@ export async function fetchCityHomepage(
 ): Promise<CityHomepageResponse | null> {
   const url = `${config.backendUrl}/api/public/location-homepages/${encodeURIComponent(country)}/${encodeURIComponent(city)}`
   return lastGoodHomepages.read(url, async () => {
-    const res = await fetch(
+    const res = await fetchPublic(
       url,
       publicFetchOptions([
         publicCacheTags.locationHomepage(country, city),
@@ -46,7 +47,7 @@ export async function fetchNeighborhoodHomepage(
 ): Promise<CityHomepageResponse | null> {
   const url = `${config.backendUrl}/api/public/location-homepages/${encodeURIComponent(country)}/${encodeURIComponent(city)}/${encodeURIComponent(neighborhood)}`
   return lastGoodHomepages.read(url, async () => {
-    const res = await fetch(
+    const res = await fetchPublic(
       url,
       publicFetchOptions([
         publicCacheTags.locationHomepage(country, city, neighborhood),
@@ -64,7 +65,7 @@ export async function fetchNeighborhoodHomepage(
 export async function fetchMainHomepage(): Promise<CityHomepageResponse | null> {
   const url = `${config.backendUrl}/api/public/main-homepage`
   return lastGoodHomepages.read(url, async () => {
-    const res = await fetch(url, publicFetchOptions([publicCacheTags.mainHomepage()]))
+    const res = await fetchPublic(url, publicFetchOptions([publicCacheTags.mainHomepage()]))
     return {
       value: await readPublicResponse<CityHomepageResponse>(res, 'main homepage'),
       validatedAt: validatedAtFrom(res),
@@ -78,7 +79,7 @@ export type SectionPageKey = 'eat' | 'stay' | 'itineraries'
 export async function fetchSectionPage(page: SectionPageKey): Promise<CityHomepageResponse | null> {
   const url = `${config.backendUrl}/api/public/section-pages/${page}`
   return lastGoodHomepages.read(url, async () => {
-    const res = await fetch(url, publicFetchOptions([publicCacheTags.sectionPage(page)]))
+    const res = await fetchPublic(url, publicFetchOptions([publicCacheTags.sectionPage(page)]))
     return {
       value: await readPublicResponse<CityHomepageResponse>(res, `${page} page`),
       validatedAt: validatedAtFrom(res),

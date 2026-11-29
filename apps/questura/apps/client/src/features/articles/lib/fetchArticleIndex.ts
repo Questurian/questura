@@ -2,6 +2,7 @@ import { config } from '@/lib/config'
 import { publicCacheTags, publicFetchOptions } from '@/lib/cache/public-cache'
 import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
 import type { ArticleScope, ArticleTypeKey } from './articleScope'
+import { fetchPublic } from '@/lib/cache/fetchPublic'
 
 export type ArticleIndexItem = {
   id: number | string
@@ -53,7 +54,7 @@ export async function fetchArticleIndex({
   params.set('lang', lang)
 
   const url = `${config.backendUrl}/api/public/articles/index?${params.toString()}`
-  const res = await fetch(
+  const res = await fetchPublic(
     url,
     publicFetchOptions([
       publicCacheTags.articleIndex(scope, type, page, lang),

@@ -1,6 +1,7 @@
 import { config } from '@/lib/config'
 import { publicFetchOptions } from '@/lib/cache/public-cache'
 import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
+import { fetchPublic } from '@/lib/cache/fetchPublic'
 
 export type AuthorArticleItem = {
   id: number | string
@@ -43,7 +44,7 @@ export async function fetchAuthor(
   lang: string = DEFAULT_LOCALE,
 ): Promise<PublicAuthor | null> {
   const url = `${config.backendUrl}/api/public/authors/${encodeURIComponent(String(slugOrId))}?lang=${encodeURIComponent(lang)}`
-  const res = await fetch(url, publicFetchOptions([`author:${slugOrId}`]))
+  const res = await fetchPublic(url, publicFetchOptions([`author:${slugOrId}`]))
 
   if (res.status === 404 || res.status === 400) return null
   if (!res.ok) throw new Error(`Failed to fetch author: ${res.status}`)
