@@ -11,6 +11,10 @@ import { EditorialBox } from './EditorialBox'
  * it from members through the navbar's pre-paint `html[data-identity]` hint,
  * so it costs no script and no request.
  *
+ * What members get follows the owner's 2026-11-22 decision that articles, map
+ * guides and itineraries are free: the audio versions and keeping the site
+ * independent (owner's wording, 2026-11-29). Keep it in step with the FAQ.
+ *
  * The price is the catalog's (`docs/membership-pricing.md`). Cancelling ends
  * at the period's end, which is what "keep the rest of your month" promises.
  */
@@ -19,10 +23,10 @@ export function MembershipPitch({ path }: { path: string }): JSX.Element {
     <EditorialBox label="Going on this trip?" className="[html[data-identity=member]_&]:hidden">
       <div data-membership-pitch>
         <p className="font-display text-[22px] font-medium leading-[1.2] tracking-[-0.02em] sm:text-[26px]">
-          This guide is free. Members get the rest.
+          This guide is free, and it stays free.
         </p>
         <p className="mt-3 font-display text-[17px] leading-[1.6] text-foreground/80 sm:text-[18px]">
-          Every place on our maps, the day-by-day itineraries, the guides linked on this page, and the audio.
+          Members get the audio versions of our guides, and keep the site independent.
         </p>
         <p className="mt-3 font-display text-[17px] italic leading-[1.6] text-foreground/80 sm:text-[18px]">
           $12.99 a month. Just the one trip? Cancel anytime and keep the rest of your month.
@@ -31,7 +35,7 @@ export function MembershipPitch({ path }: { path: string }): JSX.Element {
           href={`/join?returnTo=${encodeURIComponent(path)}#plans`}
           className="mt-4 inline-block py-2 font-mono text-[13px] font-bold uppercase tracking-[0.06em] text-accent underline underline-offset-4"
         >
-          Unlock everything
+          Become a member
         </Link>
       </div>
     </EditorialBox>

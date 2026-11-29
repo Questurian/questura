@@ -33,12 +33,12 @@ export default function FaqPage() {
         <h1 className="font-display text-[1.8rem] 480:text-[2.2rem] text-foreground leading-[1.15]">
           Membership questions
         </h1>
-        <p className="text-[0.85rem] text-foreground/60 mt-2">Last updated 25 September 2026</p>
+        <p className="text-[0.85rem] text-foreground/60 mt-2">Last updated 29 November 2026</p>
 
         <h2 className={`${heading} mt-8`}>What do members get?</h2>
         <p className={body}>
-          Every members-only article and itinerary, in full, in every city we cover. The free
-          articles stay free for everyone.
+          The audio versions of our guides, and a site that stays independent. Our articles, map
+          guides and itineraries are free for everyone, with no account needed.
         </p>
 
         <h2 className={heading}>What is the difference between the plans?</h2>
