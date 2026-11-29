@@ -152,7 +152,7 @@ const CURATED_BLOCK_DEFINITIONS: readonly CuratedBlockDefinition[] = [
       min: 3,
       max: 8,
       default: 4,
-      validCounts: [3, 4, 8],
+      validCounts: [3, 4, 6, 8],
       invalidFallback: 'default',
     },
     convertibleWhenEmpty: true,

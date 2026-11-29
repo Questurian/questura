@@ -20,12 +20,12 @@ export const ArticleGridBlock: Block = {
       min: 3,
       max: 8,
       validate: (value: unknown) => {
-        if (value === 3 || value === 4 || value === 8) return true
-        return 'Must be 3, 4, or 8 cards.'
+        if (value === 3 || value === 4 || value === 6 || value === 8) return true
+        return 'Must be 3, 4, 6, or 8 cards.'
       },
       admin: {
         description:
-          '3, 4, or 8 slots. 3 slots: full-width editorial row. For 4 slots, pick row vs 2×2 layout below. 8 slots: four columns × two rows, square images.',
+          '3, 4, 6, or 8 slots. 3 slots: full-width editorial row. For 4 slots, pick row vs 2×2 layout below. 6 slots: three columns × two rows of photo cards with a one-line dek (the weekly picks). 8 slots: four columns × two rows, square images.',
       },
     },
     {
