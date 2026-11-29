@@ -12,9 +12,12 @@ export const metadata: Metadata = {
 /**
  * About. Like the privacy and terms text, it states only what is true of the
  * site today. Who writes, where they live and what they visited are the
- * owner's facts: do not add a name, a biography or a "we went" from anywhere
- * but the owner. Advertising going live means a line under "How we are paid"
- * in the same deploy as the privacy change (docs/procedures/ads.md).
+ * owner's facts: the founder lines follow Alan's own author bio
+ * (/authors/alan-malpartida), so change both together and add nothing to
+ * either from anywhere but the owner. "What is free" follows what readers get
+ * today (owner, 2026-11-22: every article, map and itinerary free; audio for
+ * members). Advertising going live means a line under "How we are paid" in the
+ * same deploy as the privacy change (docs/procedures/ads.md).
  */
 export default function AboutPage() {
   const heading = 'font-display text-[1.15rem] 480:text-[1.3rem] text-foreground mt-10 mb-3';
@@ -35,6 +38,15 @@ export default function AboutPage() {
           where, what to book ahead, and how to get home at night.
         </p>
 
+        <h2 className={heading}>Who we are</h2>
+        <p className={body}>
+          Questurian was started by{' '}
+          <Link href="/authors/alan-malpartida" className={link}>Alan Malpartida</Link>, who has
+          been coming to Lima his whole life and knows its food inside out. He writes the Lima
+          guides himself: where to eat, where to stay and what is worth your time. His picks
+          come from that, plus local recommendations, menus and reviews.
+        </p>
+
         <h2 className={heading}>What we publish</h2>
         <p className={body}>
           City and neighborhood guides, practical articles on safety and getting around, map
@@ -44,17 +56,18 @@ export default function AboutPage() {
 
         <h2 className={heading}>What is free</h2>
         <p className={body}>
-          You can read our free articles without an account, starting with{' '}
+          Our articles, map guides and itineraries are free to read, with no account needed.
+          Start with{' '}
           <Link href={`${LIMA_HREF}/guides/questurian-guide-lima`} className={link}>
             the Questurian Guide to Lima
           </Link>
-          . A <Link href="/join" className={link}>membership</Link> opens the rest, including the
-          members-only maps, itineraries and audio.
+          . A <Link href="/join" className={link}>membership</Link> adds the audio versions of our
+          guides and keeps the site independent.
         </p>
 
         <h2 className={heading}>How we choose</h2>
         <p className={body}>
-          Every place we recommend is chosen by our editors. Prices, hours and menus change, so
+          Every place we recommend is our own pick. Prices, hours and menus change, so
           check with a place before you build a day around it. If we have something wrong,{' '}
           <Link href="/contact" className={link}>tell us</Link>.
         </p>
