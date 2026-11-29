@@ -30,6 +30,15 @@ const nextConfig: NextConfig = {
   // commit-addressed release artifacts under .next/server/{app,pages}.
   experimental: {
     isrFlushToDisk: false,
+    // The build pre-renders every page against the live API, whose public
+    // query gate admits 8 at a time and refuses the overflow with a 503
+    // (server/src/shared/http/admission.ts). With the November pages the
+    // default fan-out (a worker per CPU, 8 pages each) overran it and failed
+    // the deploy (2026-11-29). Two workers × two pages stays inside the gate;
+    // a page that still fails is generated again before the build gives up.
+    cpus: 2,
+    staticGenerationMaxConcurrency: 2,
+    staticGenerationRetryCount: 3,
   },
   async headers() {
     return [

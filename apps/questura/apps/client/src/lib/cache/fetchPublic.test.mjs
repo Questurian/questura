@@ -19,7 +19,8 @@ test('retries a busy 503 and returns the 200 that follows', async () => {
   const res = await fetchPublic('u', undefined, { fetchImpl, sleep: async (ms) => { waits.push(ms) } })
   assert.equal(res.status, 200)
   assert.equal(calls.length, 3)
-  assert.ok(waits.every((ms) => ms >= 1000 && ms < 1250))
+  assert.ok(waits[0] >= 1000 && waits[0] < 1250)
+  assert.ok(waits[1] >= 2000 && waits[1] < 2250)
 })
 
 test('gives up after the last attempt and hands back the 503', async () => {

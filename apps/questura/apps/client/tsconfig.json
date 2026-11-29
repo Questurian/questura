@@ -40,7 +40,9 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    ".next/dev/types/**/*.ts",
+    ".next-buildtest/types/**/*.ts",
+    ".next-buildtest/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

@@ -7,7 +7,7 @@
  * That is about the moment, not the page. A deploy's build pre-renders every
  * page at once, and on 2026-11-29 it was turned away on one map guide, which
  * failed the whole website build twice. A reader's render hits the same
- * refusal. So a 503 (or 429) is retried a few times, waiting as long as
+ * refusal. So a 503 (or 429) is retried up to five times, backing off 1, 2, 4, 5, 5 s or as long as
  * `Retry-After` asks (capped), before the caller sees it.
  *
  * Anything else, a 404 included, returns at once. Deliberately dependency-free
@@ -36,7 +36,7 @@ export async function fetchPublic(
   init?: RequestInit,
   options: FetchPublicOptions = {},
 ): Promise<Response> {
-  const attempts = options.attempts ?? 4
+  const attempts = options.attempts ?? 6
   const maxWaitMs = options.maxWaitMs ?? 5000
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)))
   const doFetch = options.fetchImpl ?? fetch
@@ -44,7 +44,11 @@ export async function fetchPublic(
   for (let attempt = 1; ; attempt += 1) {
     const response = await doFetch(url, init)
     if (!RETRYABLE.has(response.status) || attempt >= attempts) return response
-    const wait = retryAfterMs(response.headers.get('Retry-After'), 1000 * attempt, maxWaitMs)
+    // Wait at least what the API asks, longer each time: 1, 2, 4, 5, 5 s.
+    const wait = Math.max(
+      retryAfterMs(response.headers.get('Retry-After'), 0, maxWaitMs),
+      Math.min(1000 * 2 ** (attempt - 1), maxWaitMs),
+    )
     // A little jitter, so the build's many renders do not all come back at once.
     await sleep(wait + Math.floor(Math.random() * 250))
   }
