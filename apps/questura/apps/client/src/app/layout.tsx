@@ -9,6 +9,7 @@ import { WebVitals } from "@/components/observability/WebVitals";
 import { IDENTITY_HINT_SCRIPT } from "@/lib/user/identityHint";
 import { NAV_THEME_SCRIPT } from "@/features/Navigation/lib/navTheme";
 import { PHOTO_READY_SCRIPT } from "@/lib/media/photoReadyScript";
+import { SITE_COUNTER_SCRIPT } from "@/lib/observability/siteCounter";
 import { getBackendUrl } from "@/lib/api/api-config";
 import { getPublicBaseUrl } from "@/lib/seo/publicBaseUrl";
 
@@ -73,6 +74,9 @@ export default async function RootLayout({
         {/* Before the body: photos fade in whole once downloaded, not strip
             by strip (lib/media/photoReady.ts). */}
         <script dangerouslySetInnerHTML={{ __html: PHOTO_READY_SCRIPT }} />
+        {/* Cloudflare's visitor count, left out on the owner's own devices
+            (`?me`) and off questurian.com (lib/observability/siteCounter.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: SITE_COUNTER_SCRIPT }} />
       </head>
       {/* Every photo on the site is served from the image CDN, so a cold visit
           otherwise pays DNS + TLS against a second origin before the first

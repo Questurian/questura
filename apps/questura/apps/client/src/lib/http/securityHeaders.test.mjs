@@ -46,6 +46,14 @@ test('the report-only policy lets the sign-in forms load Turnstile', () => {
   assert.match(directive('frame-src'), /https:\/\/challenges\.cloudflare\.com/)
 })
 
+// The site loads Cloudflare Web Analytics itself (lib/observability/siteCounter.ts).
+test('the report-only policy lets the visitor counter load and report', () => {
+  const policy = reportOnlyContentSecurityPolicy('https://api.questurian.com')
+  const directive = (name) => policy.split('; ').find((part) => part.startsWith(`${name} `)) ?? ''
+  assert.match(directive('script-src'), /https:\/\/static\.cloudflareinsights\.com/)
+  assert.match(directive('connect-src'), /https:\/\/cloudflareinsights\.com/)
+})
+
 // The readiness sandbox and localhost serve photos over plain http. Live must
 // still allow https images only.
 test('only a plain-http build allows plain-http images', () => {

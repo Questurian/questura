@@ -24,8 +24,10 @@
  *   root layout, JSON-LD, Next's hydration data; there are no nonces yet),
  *   Endorsely's affiliate script, Instagram's embed.js, Google Maps, and
  *   Cloudflare Turnstile on the sign-in and reset forms (only loaded when the
- *   build has a Turnstile site key).
- * - connections: our own origin, the API, Google Maps, Endorsely, Instagram.
+ *   build has a Turnstile site key), and Cloudflare Web Analytics' beacon
+ *   (lib/observability/siteCounter.ts).
+ * - connections: our own origin, the API, Google Maps, Endorsely, Instagram,
+ *   and the beacon's report to cloudflareinsights.com.
  * - images: any https host. Article photos come from the Bunny CDN, but
  *   editors can paste images from elsewhere, and an image cannot run code.
  *   A build whose API is plain http (localhost, the readiness sandbox) also
@@ -40,8 +42,8 @@ export function reportOnlyContentSecurityPolicy(apiOrigin: string): string {
   const imageSources = apiOrigin.startsWith("http:") ? "https: http:" : "https:";
   return [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://assets.endorsely.com https://www.instagram.com https://maps.googleapis.com https://*.gstatic.com https://challenges.cloudflare.com",
-    `connect-src 'self' ${apiOrigin} https://*.googleapis.com https://*.gstatic.com https://*.endorsely.com https://www.instagram.com`,
+    "script-src 'self' 'unsafe-inline' https://assets.endorsely.com https://www.instagram.com https://maps.googleapis.com https://*.gstatic.com https://challenges.cloudflare.com https://static.cloudflareinsights.com",
+    `connect-src 'self' ${apiOrigin} https://*.googleapis.com https://*.gstatic.com https://*.endorsely.com https://www.instagram.com https://cloudflareinsights.com`,
     `img-src 'self' data: blob: ${imageSources}`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' data: https://fonts.gstatic.com",
