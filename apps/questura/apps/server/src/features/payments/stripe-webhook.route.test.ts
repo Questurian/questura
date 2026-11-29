@@ -942,8 +942,8 @@ describe('Stripe webhook route', () => {
       return {
         id: 'ch_1',
         object: 'charge',
-        amount: 499,
-        amount_refunded: 499,
+        amount: 1_299,
+        amount_refunded: 1_299,
         refunded: true,
         payment_intent: 'pi_1',
         ...overrides,
