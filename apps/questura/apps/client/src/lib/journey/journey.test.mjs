@@ -12,13 +12,22 @@ const storage = (values = {}) => {
   return { kept, getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v), removeItem: (k) => kept.delete(k) }
 }
 
-test('only US readers on reader networks, without a privacy signal', () => {
+test('only readers in the US, UK, Canada and Australia on reader networks, without a privacy signal', () => {
   assert.equal(whereFor({ country: 'US', city: 'Miami', asn: 7922 }, headers()).record, true)
+  for (const country of ['GB', 'CA', 'AU']) assert.equal(whereFor({ country }, headers()).record, true)
   assert.equal(whereFor({ country: 'BR' }, headers()).record, false)
+  assert.equal(whereFor({ country: 'PE' }, headers()).record, false)
+  assert.equal(whereFor({ country: 'GB', asn: 32934 }, headers()).record, false)
   assert.equal(whereFor(undefined, headers()).record, false)
   assert.equal(whereFor({ country: 'US', asn: 32934 }, headers()).record, false)
   assert.equal(whereFor({ country: 'US' }, headers({ 'sec-gpc': '1' })).record, false)
   assert.equal(whereFor({ country: 'US' }, headers({ dnt: '1' })).record, false)
+})
+
+test('a region outside the US carries its country, so WA in Australia is not Washington', () => {
+  assert.deepEqual(whereFor({ country: 'US', regionCode: 'WA', city: 'Seattle' }, headers()), { record: true, region: 'WA', city: 'Seattle' })
+  assert.deepEqual(whereFor({ country: 'AU', regionCode: 'WA', city: 'Perth' }, headers()), { record: true, region: 'AU-WA', city: 'Perth' })
+  assert.equal(whereFor({ country: 'GB' }, headers()).region, 'GB')
 })
 
 test('the clock counts only time on screen', () => {

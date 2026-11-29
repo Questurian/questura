@@ -1,7 +1,10 @@
 /**
- * Whether a reader is recorded at all (ADR-0020): only people in the US, only
- * when the browser does not say no, never a data centre.
+ * Whether a reader is recorded at all (ADR-0020): only people in the growth
+ * goal's countries (US, UK, Canada, Australia), only when the browser does not
+ * say no, never a data centre. The API keeps the same list for its second look.
  */
+
+export const RECORDED_COUNTRIES = ['US', 'GB', 'CA', 'AU']
 
 export type Connection = { country?: unknown; regionCode?: unknown; city?: unknown; asn?: unknown }
 
@@ -16,12 +19,22 @@ const SERVER_NETWORKS = new Set([32934, 15169, 396982, 16509, 14618, 8075, 14061
 export type Where = { record: false } | { record: true; region: string | null; city: string | null }
 
 export function whereFor(connection: Connection | undefined, headers: Pick<Headers, 'get'>): Where {
-  if (!connection || connection.country !== 'US') return { record: false }
+  if (!connection) return { record: false }
+  const country = connection.country
+  if (typeof country !== 'string' || !RECORDED_COUNTRIES.includes(country)) return { record: false }
   if (headers.get('sec-gpc') === '1' || headers.get('dnt') === '1') return { record: false }
   if (typeof connection.asn === 'number' && SERVER_NETWORKS.has(connection.asn)) return { record: false }
   return {
     record: true,
-    region: typeof connection.regionCode === 'string' ? connection.regionCode : null,
+    // A US state stays as it was ("NY"); elsewhere the country leads, so WA in
+    // Australia is not Washington: "AU-WA", "CA-ON", "GB-ENG", or just "GB".
+    region: regionOf(country, connection.regionCode),
     city: typeof connection.city === 'string' ? connection.city : null,
   }
+}
+
+function regionOf(country: string, regionCode: unknown): string | null {
+  const code = typeof regionCode === 'string' && regionCode ? regionCode : null
+  if (country === 'US') return code
+  return code ? `${country}-${code}` : country
 }

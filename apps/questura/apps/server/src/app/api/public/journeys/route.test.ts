@@ -40,10 +40,15 @@ describe('POST /api/public/journeys', () => {
     expect(values).not.toContain('Mozilla')
   })
 
+  it.each(['US', 'GB', 'CA', 'AU'])('stores a view from a reader in %s', async (country) => {
+    expect((await send({ 'cf-ipcountry': country })).status).toBe(204)
+    expect(query).toHaveBeenCalledOnce()
+  })
+
   it.each([
     ['Global Privacy Control', { 'sec-gpc': '1' }],
     ['Do Not Track', { dnt: '1' }],
-    ['a reader outside the US', { 'cf-ipcountry': 'BR' }],
+    ['a reader outside the goal countries', { 'cf-ipcountry': 'BR' }],
     ['a robot', { 'user-agent': 'Googlebot/2.1' }],
     ['staff', { cookie: 'payload-token=abc' }],
   ])('records nothing for %s', async (_name, headers) => {

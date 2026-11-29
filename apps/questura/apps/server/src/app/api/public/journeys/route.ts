@@ -38,6 +38,9 @@ export const MAX_TOTAL_DAY = 200_000
 /** Reports being written at once; the rest are dropped, never queued on the pool. */
 export const MAX_WRITING = 4
 
+/** The growth goal's countries: US, UK, Canada, Australia (ADR-0020). */
+const RECORDED_COUNTRIES = ['US', 'GB', 'CA', 'AU']
+
 let writing = 0
 
 export async function POST(req: NextRequest) {
@@ -56,9 +59,10 @@ export async function POST(req: NextRequest) {
   if (!forgetting) {
     if (req.headers.get('sec-gpc') === '1' || req.headers.get('dnt') === '1') return answer()
     // Cloudflare writes this one itself. The website only starts recording for
-    // US readers; this is the second look.
+    // readers in these countries (client lib/journey/eligibility.ts); this is
+    // the second look.
     const country = req.headers.get('cf-ipcountry')
-    if (country && country !== 'US') return answer()
+    if (country && !RECORDED_COUNTRIES.includes(country)) return answer()
     if (isAutomated(userAgent)) return answer()
     // A browser signed in to the studio is staff at work, not a reader.
     if (/(?:^|;\s*)payload-token=/.test(req.headers.get('cookie') ?? '')) return answer()
