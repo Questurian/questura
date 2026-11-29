@@ -3,6 +3,7 @@ import { publicCacheTags, publicFetchOptions } from '@/lib/cache/public-cache'
 import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
 import type { PublicFetchedArticle } from './articleGuards'
 import type { ArticleScope, ArticleTypeKey } from './articleScope'
+import { fetchPublic } from '@/lib/cache/fetchPublic'
 
 type FetchArticleParams = {
   scope: ArticleScope
@@ -29,7 +30,7 @@ export async function fetchArticle({
   params.set('lang', lang)
 
   const url = `${config.backendUrl}/api/public/articles/by-id?${params.toString()}`
-  const res = await fetch(
+  const res = await fetchPublic(
     url,
     publicFetchOptions([publicCacheTags.article(scope, type, slug, lang), publicCacheTags.sitemap()]),
   )
