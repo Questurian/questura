@@ -17,6 +17,7 @@ const SITE_PAGES = new Set([
   '/auth-error',
   '/contact',
   '/faq',
+  '/ig',
   '/join',
   '/newsletters/confirm',
   '/privacy',

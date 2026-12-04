@@ -94,6 +94,7 @@ import * as migration_20261120_010000_add_audio_clips_and_listens from './202611
 import * as migration_20261122_140000_reader_journeys from './20261122_140000_reader_journeys';
 import * as migration_20261126_160000_add_listicle_item_quick_pick from './20261126_160000_add_listicle_item_quick_pick';
 import * as migration_20261128_030000_add_listicle_item_heading_detail from './20261128_030000_add_listicle_item_heading_detail';
+import * as migration_20261204_193150_instagram_links_page from './20261204_193150_instagram_links_page';
 
 export const migrations = [
   {
@@ -575,5 +576,10 @@ export const migrations = [
     up: migration_20261128_030000_add_listicle_item_heading_detail.up,
     down: migration_20261128_030000_add_listicle_item_heading_detail.down,
     name: '20261128_030000_add_listicle_item_heading_detail',
+  },
+  {
+    up: migration_20261204_193150_instagram_links_page.up,
+    down: migration_20261204_193150_instagram_links_page.down,
+    name: '20261204_193150_instagram_links_page'
   },
 ];
