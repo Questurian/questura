@@ -40,7 +40,7 @@ describe('POST /api/public/journeys', () => {
     expect(values).not.toContain('Mozilla')
   })
 
-  it.each(['US', 'GB', 'CA', 'AU'])('stores a view from a reader in %s', async (country) => {
+  it.each(['PE', 'US', 'GB', 'CA', 'AU'])('stores a view from a reader in %s', async (country) => {
     expect((await send({ 'cf-ipcountry': country })).status).toBe(204)
     expect(query).toHaveBeenCalledOnce()
   })
