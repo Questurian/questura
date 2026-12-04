@@ -27,7 +27,7 @@ test('a region outside the US carries its country, so WA in Australia is not Was
   assert.deepEqual(whereFor({ country: 'US', regionCode: 'WA', city: 'Seattle' }, headers()), { record: true, region: 'WA', city: 'Seattle' })
   assert.deepEqual(whereFor({ country: 'AU', regionCode: 'WA', city: 'Perth' }, headers()), { record: true, region: 'AU-WA', city: 'Perth' })
   assert.equal(whereFor({ country: 'GB' }, headers()).region, 'GB')
-  assert.deepEqual(whereFor({ country: 'PE', regionCode: 'LIM', city: 'Miraflores' }, headers()), { record: true, region: 'PE-LIM', city: 'Miraflores' })
+  assert.deepEqual(whereFor({ country: 'PE', regionCode: 'LMA', city: 'Miraflores' }, headers()), { record: true, region: 'PE-LMA', city: 'Miraflores' })
 })
 
 test('the clock counts only time on screen', () => {

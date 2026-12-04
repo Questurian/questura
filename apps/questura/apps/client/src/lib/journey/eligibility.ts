@@ -27,7 +27,7 @@ export function whereFor(connection: Connection | undefined, headers: Pick<Heade
   return {
     record: true,
     // A US state stays as it was ("NY"); elsewhere the country leads, so WA in
-    // Australia is not Washington: "AU-WA", "CA-ON", "GB-ENG", "PE-LIM", or just "GB".
+    // Australia is not Washington: "AU-WA", "CA-ON", "GB-ENG", "PE-LMA", or just "GB".
     region: regionOf(country, connection.regionCode),
     city: typeof connection.city === 'string' ? connection.city : null,
   }

@@ -68,6 +68,6 @@ The growth goal became Google clicks from every country (2026-12-03), and its
 main reader is an English speaker already in Lima, whom Cloudflare places in
 Peru. Journeys now record readers in Peru as well (`PE` in both
 `RECORDED_COUNTRIES`); the privacy page names Peru with the other four. The
-region reads "PE-LIM" for Lima, like the other non-US countries. Everything
+region reads "PE-LMA" for Lima city ("PE-LIM" is the Lima region around it), like the other non-US countries. Everything
 else is unchanged: no IP stored, the same off switch, privacy signals and data
 centres skipped, 90 days kept. Other countries are still not recorded.
