@@ -1,10 +1,10 @@
 /**
  * Whether a reader is recorded at all (ADR-0020): only people in the growth
- * goal's countries (US, UK, Canada, Australia), only when the browser does not
+ * goal's countries (Peru, US, UK, Canada, Australia), only when the browser does not
  * say no, never a data centre. The API keeps the same list for its second look.
  */
 
-export const RECORDED_COUNTRIES = ['US', 'GB', 'CA', 'AU']
+export const RECORDED_COUNTRIES = ['PE', 'US', 'GB', 'CA', 'AU']
 
 export type Connection = { country?: unknown; regionCode?: unknown; city?: unknown; asn?: unknown }
 
@@ -27,7 +27,7 @@ export function whereFor(connection: Connection | undefined, headers: Pick<Heade
   return {
     record: true,
     // A US state stays as it was ("NY"); elsewhere the country leads, so WA in
-    // Australia is not Washington: "AU-WA", "CA-ON", "GB-ENG", or just "GB".
+    // Australia is not Washington: "AU-WA", "CA-ON", "GB-ENG", "PE-LIM", or just "GB".
     region: regionOf(country, connection.regionCode),
     city: typeof connection.city === 'string' ? connection.city : null,
   }

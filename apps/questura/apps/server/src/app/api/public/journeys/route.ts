@@ -38,8 +38,8 @@ export const MAX_TOTAL_DAY = 200_000
 /** Reports being written at once; the rest are dropped, never queued on the pool. */
 export const MAX_WRITING = 4
 
-/** The growth goal's countries: US, UK, Canada, Australia (ADR-0020). */
-const RECORDED_COUNTRIES = ['US', 'GB', 'CA', 'AU']
+/** The growth goal's countries: Peru, US, UK, Canada, Australia (ADR-0020). */
+const RECORDED_COUNTRIES = ['PE', 'US', 'GB', 'CA', 'AU']
 
 let writing = 0
 
