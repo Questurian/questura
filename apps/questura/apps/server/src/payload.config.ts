@@ -34,6 +34,7 @@ import { ListicleItineraries } from './features/articles/listicle-itineraries/co
 import { ArticleRedirects } from './features/articles/redirects/collections'
 import { CuratedPageGlobals, LocationHomepages } from './features/homepage-featured-content'
 import { DestinationHeaderStyleGlobal } from './features/homepage-featured-content/destination-header/global'
+import { InstagramLinksGlobal } from './features/instagram-links/global'
 import { VisitorProfiles } from './features/visitor-auth'
 import { Bookmarks } from './features/bookmarks'
 import { AudioClips, AudioListens } from './features/audio-clips'
@@ -65,7 +66,7 @@ export default buildConfig({
   cors: APP_CONFIG.CORS_ORIGINS,
   csrf: APP_CONFIG.CORS_ORIGINS,
   collections: [Users, ServiceAccounts, Authors, EmailLogs, VisitorProfiles, Bookmarks, NewsletterSubscribers, NewsletterIssues, MediaAsset, MediaSet, Articles, SingleTypeListicles, ListicleItineraries, ArticleRedirects, AudioClips, AudioListens, Locations, Categories, Tags, Accommodations, Dining, Attractions, Tours, Airbnbs, Nightlife, KeyLocations, AffiliateProducts, InstagramPosts, PerfectForTags, Currencies, LocationHomepages, StripeWebhookEvents, RefreshJobs],
-  globals: [...CuratedPageGlobals, DestinationHeaderStyleGlobal],
+  globals: [...CuratedPageGlobals, DestinationHeaderStyleGlobal, InstagramLinksGlobal],
   // Payload answers its own errors, so a 500 from its REST or GraphQL
   // handlers would otherwise reach the logs and never Sentry.
   hooks: {
