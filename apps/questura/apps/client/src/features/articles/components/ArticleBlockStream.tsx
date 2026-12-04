@@ -5,7 +5,6 @@ import { HotelCarouselLazy } from './HotelCarouselLazy'
 import { InArticleAd } from './InArticleAd'
 import type { AdPlan } from '../lib/adPlacement'
 import { findContentsSlot, type ContentsSlot } from '../lib/contentsPlacement'
-import { findPitchSlots } from '../lib/pitchPlacement'
 import { findHotelRuns } from '../lib/hotelRuns'
 import type { ContentBlock, TableOfContentsEntry } from '../types'
 
@@ -14,8 +13,6 @@ type ArticleBlockStreamProps = {
   plan: AdPlan
   /** The Contents box's lines, when the article has it on. */
   contents?: TableOfContentsEntry[]
-  /** A free article's membership box, drawn where `findPitchSlots` says. */
-  pitch?: ReactNode
 }
 
 /**
@@ -32,18 +29,14 @@ type ArticleBlockStreamProps = {
  * the others draw nothing, so every index the plan names still lines up.
  *
  * The Contents box, when there is one, goes right before the first H2
- * (`contentsPlacement`), cutting the prose run that holds it in two. The
- * membership box of a free article cuts its runs the same way.
+ * (`contentsPlacement`), cutting the prose run that holds it in two.
  */
-export function ArticleBlockStream({ blocks, plan, contents, pitch }: ArticleBlockStreamProps) {
+export function ArticleBlockStream({ blocks, plan, contents }: ArticleBlockStreamProps) {
   const hotelRuns = findHotelRuns(blocks)
   const slot = contents?.length ? findContentsSlot(blocks, plan) : null
   const contentsBox = contents?.length ? <ArticleContents entries={contents} /> : null
 
-  const cuts: Array<{ at: ContentsSlot; box: ReactNode }> = pitch
-    ? findPitchSlots(blocks, plan).map((at) => ({ at, box: pitch }))
-    : []
-  if (slot) cuts.unshift({ at: slot, box: contentsBox })
+  const cuts: Array<{ at: ContentsSlot; box: ReactNode }> = slot ? [{ at: slot, box: contentsBox }] : []
 
   const proseRun = (html: string, index: number, runIndex: number): ReactNode => {
     const here = cuts.filter(({ at }) => at.blockIndex === index && at.runIndex === runIndex)
