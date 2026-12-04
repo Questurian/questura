@@ -128,6 +128,17 @@ export const CONTENT_TABLES = [
 ] as const
 
 export const PRIVATE_TABLES = [
+  // Not people, but not copied either (2026-12-04): the live refresh login
+  // cannot read them until `pnpm db:refresh:setup` runs again, and adding them
+  // to CONTENT would stop every refresh until then. Audio is members-only
+  // (recordings and who listened); the /ig list is edited on live and a local
+  // copy keeps its own sample lines. Move audio_clips and instagram_links* to
+  // CONTENT together with a setup run if the Mac ever needs them.
+  'audio_clips',
+  'audio_listens',
+  'instagram_links',
+  'instagram_links_links',
+  'instagram_links_rels',
   // Staff logins. Content rows that point at a live staff user lose that
   // link locally (the columns are all ON DELETE SET NULL).
   'users',
