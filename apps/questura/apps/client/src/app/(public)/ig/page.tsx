@@ -3,11 +3,11 @@ import type { Metadata } from 'next'
 import { InstagramLinksPage } from '@/features/instagram-links/InstagramLinksPage'
 import { fetchInstagramLinks } from '@/features/instagram-links/fetchInstagramLinks'
 
-// The Instagram bio link. A list of links, not content of its own: kept out of
-// Google's index, but its links are followed.
+// The Instagram bio link (the page never says so). A list of links, not
+// content of its own: kept out of Google's index, but its links are followed.
 export const metadata: Metadata = {
-  title: 'From Instagram — Questurian',
-  description: 'The full guide behind every Questurian reel, newest first.',
+  title: 'Latest from Lima — Questurian',
+  description: 'The newest Questurian guides, map guides and itineraries for Lima, Peru.',
   alternates: { canonical: '/ig' },
   robots: { index: false, follow: true },
 }

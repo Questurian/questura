@@ -10,84 +10,99 @@ const KIND_LABEL: Record<InstagramLinkKind, string> = {
   itineraries: 'Itinerary',
 }
 
+const kicker = 'text-[10.5px] font-semibold uppercase leading-none tracking-[0.22em] text-accent'
+
+function Photo({ item, priority, sizes }: { item: InstagramLinkCard; priority: boolean; sizes: string }) {
+  return (
+    <div data-photo-frame className="relative h-full w-full overflow-hidden bg-photo-placeholder">
+      {item.thumbnail ? (
+        <PublicImage
+          src={item.thumbnail.url}
+          alt={item.thumbnail.alt ?? ''}
+          width={1200}
+          height={800}
+          sizes={sizes}
+          priority={priority}
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      ) : null}
+    </div>
+  )
+}
+
 /**
- * The page the Instagram bio link opens (owner, 2026-12-04). A reel tells half
- * the story; the reader taps the bio, finds the reel's page here, and reads the
- * rest. Newest first. Built for a phone: one column of square photo, kind,
- * title and a two-line dek, hairlines between rows, no boxes or rounded
- * corners (the site's sharp editorial look).
+ * The page the Instagram bio link opens (owner, 2026-12-04). It never says so:
+ * a reader who came from a reel just sees the newest pages, well presented,
+ * and taps the one they want (owner: "smoothly get them into the site").
+ * Newest first: the lead page large, the rest as a photo grid that feels like
+ * the feed they came from. Square corners, warm ground, blue kickers.
  */
 export function InstagramLinksPage({ items }: { items: InstagramLinkCard[] }) {
+  const [lead, ...rest] = items
+
   return (
-    <section className="min-h-[70vh] bg-background px-[var(--block-gutter)] pb-20 pt-10 text-foreground 768:pt-14">
-      <div className="mx-auto max-w-2xl">
-        <header className="mb-8">
-          <p className="mb-4 text-[11px] font-semibold uppercase leading-none tracking-[0.28em] text-accent">
-            From Instagram
-          </p>
-          <h1 className="font-display text-[34px] font-medium leading-[1.05] text-foreground 480:text-[44px]">
-            The full story behind every reel
+    <section className="min-h-[70vh] bg-background px-[var(--block-gutter)] pb-20 pt-8 text-foreground 768:pt-14">
+      <div className="mx-auto max-w-[1040px]">
+        <header className="mb-7 border-b-[3px] border-double border-foreground/80 pb-5 768:mb-10">
+          <p className={`${kicker} mb-3`}>Lima, Peru</p>
+          <h1 className="font-display text-[38px] font-medium leading-none text-foreground 480:text-[48px] 768:text-[64px]">
+            Latest
           </h1>
-          <p className="mt-4 text-[15px] leading-6 text-foreground/70">
-            Tap the one you watched. Newest at the top.
-          </p>
         </header>
 
-        {items.length === 0 ? (
-          <p className="border-t border-foreground/14 pt-6 text-[15px] leading-6 text-foreground/75">
-            New reels land here soon. Until then, start with{' '}
+        {!lead ? (
+          <p className="text-[15px] leading-6 text-foreground/75">
+            Start with{' '}
             <Link href={LIMA_HREF} className="text-accent underline underline-offset-2">
               our guide to Lima
             </Link>
             .
           </p>
         ) : (
-          <ol className="border-t border-foreground/14">
-            {items.map((item, index) => (
-              <li key={`${item.kind}:${item.id}`} className="border-b border-foreground/14">
-                <Link href={item.href} className="group flex gap-4 py-4 480:gap-5 480:py-5">
-                  <div
-                    data-photo-frame
-                    className="relative h-[88px] w-[88px] shrink-0 overflow-hidden bg-photo-placeholder 480:h-[112px] 480:w-[112px]"
-                  >
-                    {item.thumbnail ? (
-                      <PublicImage
-                        src={item.thumbnail.url}
-                        alt={item.thumbnail.alt ?? ''}
-                        width={224}
-                        height={224}
-                        sizes="112px"
-                        priority={index < 4}
-                        className="h-full w-full object-cover"
-                      />
-                    ) : null}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="mb-1.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-accent">
-                      {KIND_LABEL[item.kind] ?? 'Guide'}
-                    </p>
-                    <h2 className="font-display text-[19px] leading-[1.2] text-foreground group-hover:underline group-hover:underline-offset-4 480:text-[22px]">
-                      {item.title}
-                    </h2>
-                    {item.excerpt ? (
-                      <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-[1.45] text-foreground/68">
-                        {item.excerpt}
-                      </p>
-                    ) : null}
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ol>
+          <>
+            <Link href={lead.href} className="group mb-10 block 768:mb-14 768:grid 768:grid-cols-[1.35fr_1fr] 768:items-center 768:gap-10">
+              <div className="aspect-[3/2] w-full">
+                <Photo item={lead} priority sizes="(min-width: 768px) 600px, 100vw" />
+              </div>
+              <div className="mt-4 768:mt-0">
+                <p className={`${kicker} mb-2.5`}>{KIND_LABEL[lead.kind] ?? 'Guide'}</p>
+                <h2 className="font-display text-[26px] leading-[1.12] text-foreground group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 480:text-[30px] 768:text-[36px]">
+                  {lead.title}
+                </h2>
+                {lead.excerpt ? (
+                  <p className="mt-3 line-clamp-3 text-[15px] leading-[1.55] text-foreground/70">{lead.excerpt}</p>
+                ) : null}
+              </div>
+            </Link>
+
+            {rest.length > 0 ? (
+              <ul className="grid grid-cols-2 gap-x-3 gap-y-7 480:gap-x-5 768:grid-cols-3 768:gap-x-7 768:gap-y-10">
+                {rest.map((item, index) => (
+                  <li key={`${item.kind}:${item.id}`}>
+                    <Link href={item.href} className="group block">
+                      <div className="aspect-square w-full">
+                        <Photo item={item} priority={index < 2} sizes="(min-width: 768px) 330px, 50vw" />
+                      </div>
+                      <p className={`${kicker} mb-1.5 mt-3`}>{KIND_LABEL[item.kind] ?? 'Guide'}</p>
+                      <h3 className="font-display text-[16.5px] leading-[1.22] text-foreground group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 480:text-[19px] 768:text-[21px]">
+                        {item.title}
+                      </h3>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </>
         )}
 
-        <p className="mt-10 text-[14px] text-foreground/65">
-          Everything else for your trip is in{' '}
-          <Link href={LIMA_HREF} className="text-accent underline underline-offset-2">
-            the Lima guide
+        <div className="mt-14 border-t border-foreground/14 pt-6">
+          <Link
+            href={LIMA_HREF}
+            className="font-mono text-[12.5px] font-bold uppercase tracking-[0.04em] text-accent underline underline-offset-4"
+          >
+            More: the Lima guide
           </Link>
-          .
-        </p>
+        </div>
       </div>
     </section>
   )
