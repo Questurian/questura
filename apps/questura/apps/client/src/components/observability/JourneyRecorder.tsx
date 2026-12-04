@@ -4,13 +4,14 @@ import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 
 import { getBackendUrl } from '@/lib/api/api-config'
-import { JOURNEYS_PATH, browserSaysNo, isOff } from '@/lib/journey/choice'
+import { JOURNEYS_PATH, browserSaysNo, isOff, isOwnDevice } from '@/lib/journey/choice'
 import { isRecordedPath } from '@/lib/journey/describe'
 import type { Where } from '@/lib/journey/eligibility'
 import { observePage } from '@/lib/journey/observe'
 
 /**
- * How US readers use the site, for the owner (ADR-0020, the privacy page).
+ * How readers use the site, for the owner (ADR-0020, the privacy page). The
+ * owner's own devices, marked with `?me`, are left out.
  * Production only. Renders nothing, and nothing it does may reach the page.
  */
 
@@ -46,7 +47,7 @@ export function JourneyRecorder() {
   useEffect(() => {
     if (process.env.NODE_ENV !== 'production' || !path || !isRecordedPath(path)) return
     try {
-      if (navigator.webdriver || browserSaysNo(navigator) || isOff(window.localStorage)) return
+      if (navigator.webdriver || browserSaysNo(navigator) || isOff(window.localStorage) || isOwnDevice(window.localStorage)) return
       return observePage(path, send, whereOnce())
     } catch {
       // An old browser without randomUUID, or storage refused: not recorded.

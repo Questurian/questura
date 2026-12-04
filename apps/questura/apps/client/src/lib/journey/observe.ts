@@ -1,4 +1,4 @@
-import { currentVisit, isOff, saveVisit, viewerId } from './choice'
+import { currentVisit, isOff, isOwnDevice, saveVisit, viewerId } from './choice'
 import { campaignOf, fieldLabel, isOwnDetailsPage, sourceOf, tapLabel } from './describe'
 import type { Where } from './eligibility'
 import { CHECKOUT_EVENT } from './markCheckout'
@@ -82,7 +82,7 @@ export function observePage(path: string, send: (body: string, leaving: boolean)
   let stopped = false
 
   function report(leaving = false): void {
-    if (!place || !viewer || isOff(store)) return
+    if (!place || !viewer || isOff(store) || isOwnDevice(store)) return
     const snapshot = view.snapshot()
     const state = JSON.stringify(snapshot)
     if (state === lastSent) return

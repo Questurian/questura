@@ -71,3 +71,11 @@ Peru. Journeys now record readers in Peru as well (`PE` in both
 region reads "PE-LMA" for Lima city ("PE-LIM" is the Lima region around it), like the other non-US countries. Everything
 else is unchanged: no IP stored, the same off switch, privacy signals and data
 centres skipped, 90 days kept. Other countries are still not recorded.
+
+## Amended 2026-12-04: the owner's devices
+
+A browser opened once with `?me` (the `qv-own` mark that already keeps it out
+of Cloudflare's visit count) is no longer recorded either, so the dashboard's
+People and Buying path show readers only. `?me=off` makes it a reader again.
+Views recorded before the mark stay; the dashboard's "This is me" still hides
+those.

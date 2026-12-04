@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { currentVisit, isOff, turnOff, VISIT_GAP_MS } from './choice.ts'
+import { currentVisit, isOff, isOwnDevice, turnOff, VISIT_GAP_MS } from './choice.ts'
 import { campaignOf, isOwnDetailsPage, sourceOf, tapLabel } from './describe.ts'
 import { whereFor } from './eligibility.ts'
+import { OWN_DEVICE_KEY } from '../observability/siteCounter.ts'
 import { createView, IDLE_MS } from './view.ts'
 
 const headers = (values = {}) => ({ get: (name) => values[name] ?? null })
@@ -79,6 +80,16 @@ test('where a reader came from', () => {
   assert.equal(sourceOf('http://localhost:3003/', '', 'www.questurian.com'), null)
   assert.equal(campaignOf('?utm_campaign=rooftop-reel'), 'rooftop-reel')
   assert.equal(campaignOf('?utm_campaign=me%40example.com'), null)
+})
+
+test('a device marked with ?me is the owner’s, and only that mark counts', () => {
+  assert.equal(isOwnDevice(storage({ [OWN_DEVICE_KEY]: '1' })), true)
+  assert.equal(isOwnDevice(storage()), false)
+  assert.equal(isOwnDevice(storage({ [OWN_DEVICE_KEY]: '0' })), false)
+  const broken = { getItem: () => { throw new Error('blocked') }, setItem() {}, removeItem() {} }
+  assert.equal(isOwnDevice(broken), false)
+  // Blocked storage is still not recorded: the off switch says so.
+  assert.equal(isOff(broken), true)
 })
 
 test('a visit ends after half an hour', () => {

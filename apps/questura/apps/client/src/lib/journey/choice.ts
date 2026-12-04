@@ -3,6 +3,8 @@
 const VIEWER_KEY = 'questurian:journey:viewer'
 const VISIT_KEY = 'questurian:journey:visit'
 const OFF_KEY = 'questurian:journey:off'
+/** The `?me` mark, set by lib/observability/siteCounter.ts (`OWN_DEVICE_KEY`); a test keeps the two the same. */
+const OWN_KEY = 'qv-own'
 export const JOURNEYS_PATH = '/api/public/journeys'
 
 /** A visit ends after half an hour away. */
@@ -22,6 +24,19 @@ export function isOff(store: Store): boolean {
     return store.getItem(OFF_KEY) === '1'
   } catch {
     return true
+  }
+}
+
+/**
+ * The owner's own device, marked once with `?me` (lib/observability/siteCounter.ts).
+ * Cloudflare's visit count already skips it; journeys skip it too, so the
+ * dashboard's People shows readers only. Unreadable storage is `isOff`'s job.
+ */
+export function isOwnDevice(store: Store): boolean {
+  try {
+    return store.getItem(OWN_KEY) === '1'
+  } catch {
+    return false
   }
 }
 
