@@ -161,7 +161,7 @@ export function ArticleListPreview({
   const sectionSubheading = block.sectionSubheading?.trim() || null
 
   const rows = (
-    <div className="min-w-0 divide-y divide-[#d9d3c9]">
+    <div className="min-w-0 divide-y divide-[#d7d7d4]">
       {block.items.map((article, index) => (
         <ArticleRow
           key={getArticleKey(article, index)}

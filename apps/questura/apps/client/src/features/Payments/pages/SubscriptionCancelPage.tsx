@@ -7,7 +7,7 @@ export default function SubscriptionCancelPage() {
     <div className="min-h-screen">
       <div className="px-6 pt-8 pb-16 480:pt-10 768:pt-12">
         <div className="max-w-xl mx-auto">
-          <div className="bg-[#f7f6f2] border border-[#d7d4ce] rounded-sm p-6 480:p-8 text-center">
+          <div className="bg-[#f7f6f2] border border-[#d6d6d3] rounded-sm p-6 480:p-8 text-center">
             <div className="flex justify-center mb-6">
               <div className="flex items-center justify-center h-12 w-12 rounded-full bg-[#fff3e0]">
                 <svg className="h-6 w-6 text-[#e65100]" fill="currentColor" viewBox="0 0 20 20">
@@ -23,7 +23,7 @@ export default function SubscriptionCancelPage() {
               No worries! You can try again anytime when you&apos;re ready.
             </p>
 
-            <div className="bg-white border border-[#e5e2dc] rounded-sm p-4 mb-6 text-left">
+            <div className="bg-white border border-[#e4e4e1] rounded-sm p-4 mb-6 text-left">
               <h3 className="text-[0.84rem] font-medium text-[#1A1A1A] mb-2">
                 What happens next?
               </h3>
@@ -49,7 +49,7 @@ export default function SubscriptionCancelPage() {
               <Link
                 href="/"
                 className="
-                  block w-full bg-white border border-[#d7d4ce]
+                  block w-full bg-white border border-[#d6d6d3]
                   text-[#4f4e4b] text-center py-3 rounded
                   text-[0.88rem] font-medium transition-colors
                   hover:bg-[#f0efeb]
@@ -59,7 +59,7 @@ export default function SubscriptionCancelPage() {
               </Link>
             </div>
 
-            <div className="mt-8 pt-5 border-t border-[#e5e2dc]">
+            <div className="mt-8 pt-5 border-t border-[#e4e4e1]">
               <p className="text-[0.78rem] text-[#9a9894]">
                 Need help?{' '}
                 <Link href="/contact" className="text-[#2563EB] hover:text-[#1A1A1A] underline underline-offset-2">

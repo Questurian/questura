@@ -355,12 +355,12 @@ html[data-identity="member"] .nav-subscribe[data-pending] {
   --nav-rule: rgb(0 0 0 / 0.14);
   --nav-rule-soft: rgb(0 0 0 / 0.1);
   --nav-shadow-strength: 0.06;
-  --nav-pill: #e2ded8;
-  --nav-pill-hover: #d8d4cd;
+  --nav-pill: #e1e1de;
+  --nav-pill-hover: #d7d7d4;
   --nav-chevron: rgb(121 113 107 / 0.7);
   --nav-focus: rgb(0 0 0 / 0.2);
-  --nav-avatar-from: #f5f3ef;
-  --nav-avatar-to: #e0dcd6;
+  --nav-avatar-from: #f5f5f3;
+  --nav-avatar-to: #dfdfdc;
   --nav-avatar-ring: rgb(0 0 0 / 0.04);
   --nav-avatar-glyph: #1c1917;
 }
@@ -372,7 +372,7 @@ html[data-nav-theme="dark"] .site-footer {
   --nav-ink: #F4F4F2;
   --nav-wordmark: #F4F4F2;
   --nav-subtitle: #a8a49c;
-  --nav-link: #e8e3da;
+  --nav-link: #e6e6e3;
   --nav-link-hover: var(--accent-soft);
   --nav-rule: rgb(255 255 255 / 0.14);
   --nav-rule-soft: rgb(255 255 255 / 0.1);
@@ -384,7 +384,7 @@ html[data-nav-theme="dark"] .site-footer {
   --nav-avatar-from: #4a4d52;
   --nav-avatar-to: #383b40;
   --nav-avatar-ring: rgb(255 255 255 / 0.08);
-  --nav-avatar-glyph: #e8e3da;
+  --nav-avatar-glyph: #e6e6e3;
 }
 
 /* On a dark-hero article the bar takes the header band's own ink, so there

@@ -70,7 +70,7 @@ function AuthErrorContent() {
   return (
     <div className="min-h-screen flex items-center justify-center px-5 py-12">
       <div className="w-full max-w-md">
-        <div className="bg-[#f7f6f2] border border-[#d7d4ce] rounded-sm p-8 text-center">
+        <div className="bg-[#f7f6f2] border border-[#d6d6d3] rounded-sm p-8 text-center">
           <div className="inline-flex items-center justify-center w-12 h-12 bg-[#fce4ec] rounded-full mb-4">
             <svg
               className="w-6 h-6 text-[#c62828]"
@@ -112,7 +112,7 @@ function AuthErrorContent() {
             <button
               onClick={handleGoToSignup}
               className="
-                w-full bg-white border border-[#d7d4ce]
+                w-full bg-white border border-[#d6d6d3]
                 text-[#4f4e4b] text-center py-3 rounded
                 text-[0.88rem] font-medium transition-colors
                 hover:bg-[#f0efeb] cursor-pointer

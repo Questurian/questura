@@ -58,7 +58,7 @@ export function ThingsToDoAttractionsPreview({
                 flex items-center justify-center transition-colors
                 w-9 h-9 text-[1.5rem] text-[#1a1a1a] disabled:text-[#c8c2b8]
                 768:w-10 768:h-10 768:bg-[#1a1a1a] 768:text-white 768:text-[1.3rem]
-                768:hover:bg-[#2c2c2c] 768:disabled:bg-[#d4cfc8] 768:disabled:text-[#a09890]
+                768:hover:bg-[#2c2c2c] 768:disabled:bg-[#d2d2cf] 768:disabled:text-[#a09890]
                 1024:w-12 1024:h-12 1024:text-[1.6rem]
               "
             >
@@ -73,7 +73,7 @@ export function ThingsToDoAttractionsPreview({
                 flex items-center justify-center transition-colors
                 w-9 h-9 text-[1.5rem] text-[#1a1a1a] disabled:text-[#c8c2b8]
                 768:w-10 768:h-10 768:bg-[#1a1a1a] 768:text-white 768:text-[1.3rem]
-                768:hover:bg-[#2c2c2c] 768:disabled:bg-[#d4cfc8] 768:disabled:text-[#a09890]
+                768:hover:bg-[#2c2c2c] 768:disabled:bg-[#d2d2cf] 768:disabled:text-[#a09890]
                 1024:w-12 1024:h-12 1024:text-[1.6rem]
               "
             >

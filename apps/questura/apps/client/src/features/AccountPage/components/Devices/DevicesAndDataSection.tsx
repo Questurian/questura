@@ -21,7 +21,7 @@ export function DevicesAndDataSection() {
   const signOutEverywhere = useSignOutEverywhereMutation();
 
   return (
-    <div className="bg-paper border border-[#d7d4ce] rounded-sm p-4 480:p-6 768:p-8">
+    <div className="bg-paper border border-[#d6d6d3] rounded-sm p-4 480:p-6 768:p-8">
       <div className="flex flex-col 480:flex-row 480:justify-between 480:items-start">
         <div className="flex-1 min-w-0">
           <h3 className="font-display text-[1rem] 480:text-[1.1rem] text-[#1A1A1A] mb-1.5 768:text-[1.2rem]">
@@ -77,7 +77,7 @@ export function DevicesAndDataSection() {
         </p>
       )}
 
-      <div className="mt-5 pt-5 border-t border-[#d7d4ce] 480:mt-6 480:pt-6">
+      <div className="mt-5 pt-5 border-t border-[#d6d6d3] 480:mt-6 480:pt-6">
         <h3 className="font-display text-[1rem] 480:text-[1.1rem] text-[#1A1A1A] mb-1.5 768:text-[1.2rem]">
           Delete your account
         </h3>

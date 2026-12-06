@@ -15,7 +15,7 @@ export function CancelSubscriptionModal({
 
   return (
     <div className="fixed inset-0 bg-[#1A1A1A]/60 flex items-center justify-center p-5 z-50">
-      <div className="bg-[#f7f6f2] border border-[#d7d4ce] rounded-sm max-w-md w-full p-6 480:p-8">
+      <div className="bg-[#f7f6f2] border border-[#d6d6d3] rounded-sm max-w-md w-full p-6 480:p-8">
         <h3 className="font-display text-[1.15rem] text-[#1A1A1A] mb-4 768:text-[1.25rem]">
           Cancel Subscription
         </h3>
@@ -54,7 +54,7 @@ export function CancelSubscriptionModal({
             onClick={onClose}
             disabled={isLoading}
             className="
-              flex-1 bg-white border border-[#d7d4ce]
+              flex-1 bg-white border border-[#d6d6d3]
               text-[#4f4e4b] text-center py-3 rounded
               text-[0.88rem] font-medium transition-colors
               hover:bg-[#f0efeb] disabled:opacity-50

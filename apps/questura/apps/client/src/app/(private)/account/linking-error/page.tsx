@@ -30,7 +30,7 @@ export default function LinkingErrorPage() {
   return (
     <div className="min-h-screen flex items-center justify-center px-5">
       <div className="w-full max-w-md">
-        <div className="bg-[#f7f6f2] border border-[#d7d4ce] rounded-sm p-8 text-center">
+        <div className="bg-[#f7f6f2] border border-[#d6d6d3] rounded-sm p-8 text-center">
           <div className="mb-6">
             <div className="inline-flex items-center justify-center w-12 h-12 bg-[#fce4ec] rounded-full mb-4">
               <svg

@@ -117,7 +117,7 @@ export function ListicleMapGuidesMenu({
                   onClick={() => setOpen(false)}
                   className="group flex items-center gap-2.5 rounded-lg px-1.5 py-1 transition-colors hover:bg-paper-accent"
                 >
-                  <span className="size-8 shrink-0 overflow-hidden rounded-sm bg-[#e5e0d8]">
+                  <span className="size-8 shrink-0 overflow-hidden rounded-sm bg-[#e3e3e0]">
                     {imageUrl ? (
                       <ShimmerImage
                         src={imageUrl}

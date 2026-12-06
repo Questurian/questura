@@ -57,7 +57,7 @@ export function NewsletterSection() {
   }
 
   return (
-    <div className="rounded-sm border border-[#d7d4ce] bg-[#f7f6f2] p-4 480:p-6 768:p-8">
+    <div className="rounded-sm border border-[#d6d6d3] bg-[#f7f6f2] p-4 480:p-6 768:p-8">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <h3 id="newsletter-setting-label" className="mb-1.5 font-display text-[1rem] text-[#1A1A1A] 480:text-[1.1rem] 768:text-[1.2rem]">

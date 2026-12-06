@@ -220,7 +220,7 @@ export default function DevMembershipSwitcher() {
     status.kind === "signed-in" ? status.states.find((s) => s.name === status.state)?.active : undefined;
 
   return (
-    <div className="fixed bottom-5 left-[64px] z-[2147483000] font-mono text-[12px] leading-snug text-[#E9E6DF]">
+    <div className="fixed bottom-5 left-[64px] z-[2147483000] font-mono text-[12px] leading-snug text-[#E8E8E5]">
       {open && (
         <div
           role="dialog"

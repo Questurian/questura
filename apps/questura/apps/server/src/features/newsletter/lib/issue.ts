@@ -98,12 +98,12 @@ export async function resolveIssueItems(refs: IssueItemRef[]): Promise<IssueItem
 }
 
 // Questurian's visual language (client foundations.css), inlined for mail.
-const GROUND = '#F5F0E8'
-const PAPER = '#EFE9DE'
+const GROUND = '#FFFFFF'
+const PAPER = '#F4F4F2'
 const INK = '#1A1A1A'
 const MUTED = '#5C5650'
 const ACCENT = '#3B5BDB'
-const RULE = '#D9D0C1'
+const RULE = '#DADAD7'
 const SERIF = "Georgia, 'Times New Roman', serif"
 const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 
