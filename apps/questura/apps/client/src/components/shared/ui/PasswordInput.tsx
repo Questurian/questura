@@ -59,7 +59,7 @@ export default function PasswordInput({
             bg-white transition-colors
             focus:outline-none focus:border-[#1A1A1A]
             disabled:opacity-50
-            ${error ? 'border-[#f8bbd0]' : 'border-[#d7d4ce]'}
+            ${error ? 'border-[#f8bbd0]' : 'border-[#d6d6d3]'}
             ${className || ''}
           `}
           placeholder={placeholder}

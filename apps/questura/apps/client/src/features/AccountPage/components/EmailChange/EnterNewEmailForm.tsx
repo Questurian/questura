@@ -22,7 +22,7 @@ export default function EnterNewEmailForm({
       <div className="space-y-4">
         <div>
           <label className="block text-[0.82rem] font-medium text-[#4f4e4b] mb-1.5">Current Email</label>
-          <div className="text-[0.88rem] text-[#6b6a68] bg-white px-3.5 py-2.5 rounded-sm border border-[#e5e2dc]">
+          <div className="text-[0.88rem] text-[#6b6a68] bg-white px-3.5 py-2.5 rounded-sm border border-[#e4e4e1]">
             {currentEmail}
           </div>
         </div>
@@ -34,7 +34,7 @@ export default function EnterNewEmailForm({
             value={newEmail}
             onChange={(e) => onNewEmailChange(e.target.value)}
             className="
-              w-full px-3.5 py-2.5 border border-[#d7d4ce] rounded-sm
+              w-full px-3.5 py-2.5 border border-[#d6d6d3] rounded-sm
               text-[0.88rem] text-[#1A1A1A] placeholder-[#c4c2be]
               focus:outline-none focus:border-[#1A1A1A]
               bg-white transition-colors
@@ -46,7 +46,7 @@ export default function EnterNewEmailForm({
           />
         </div>
 
-        <div className="bg-white border border-[#e5e2dc] rounded-sm p-3.5">
+        <div className="bg-white border border-[#e4e4e1] rounded-sm p-3.5">
           <p className="text-[0.78rem] text-[#9a9894] leading-[1.65]">
             We&apos;ll send a verification link to your new email address. Open it to finish the change.
           </p>
@@ -71,7 +71,7 @@ export default function EnterNewEmailForm({
           onClick={onBack}
           disabled={isPending}
           className="
-            flex-1 bg-white border border-[#d7d4ce]
+            flex-1 bg-white border border-[#d6d6d3]
             text-[#4f4e4b] text-center py-3 rounded
             text-[0.88rem] font-medium transition-colors
             hover:bg-[#f0efeb]

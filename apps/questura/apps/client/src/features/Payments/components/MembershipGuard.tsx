@@ -24,7 +24,7 @@ export default function MembershipGuard({ user, children, fallback }: Membership
     <div className="min-h-screen">
       <div className="px-6 pt-8 pb-16 480:pt-10 768:pt-12">
         <div className="max-w-xl mx-auto">
-          <div className="bg-[#f7f6f2] border border-[#d7d4ce] rounded-sm p-6 480:p-8 text-center">
+          <div className="bg-[#f7f6f2] border border-[#d6d6d3] rounded-sm p-6 480:p-8 text-center">
             <h1 className="font-display text-[1.35rem] text-[#1A1A1A] mb-2 480:text-[1.55rem]">
               You&apos;re Already a Member!
             </h1>

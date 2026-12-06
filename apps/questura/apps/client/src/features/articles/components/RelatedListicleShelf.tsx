@@ -92,7 +92,7 @@ export function RelatedListicleShelf({
                 className="related-maps-card group block min-w-0 snap-start"
               >
                 <article className="flex min-w-0 items-center gap-2">
-                  <div className="h-10 w-10 shrink-0 overflow-hidden rounded-sm bg-[#e5e0d8]">
+                  <div className="h-10 w-10 shrink-0 overflow-hidden rounded-sm bg-[#e3e3e0]">
                     {imageUrl ? (
                       <ShimmerImage
                         src={imageUrl}

@@ -98,7 +98,7 @@ export function LocationGridPreview({
   const aspectClass = mediaAspectClass(block.mediaAspect)
 
   return (
-    <section className="bg-[#f5f0e8]">
+    <section className="bg-background">
       {heading || subheading ? (
         <div className={`${BLOCK_MAX_WIDTH_CLASS} ${BLOCK_GUTTER_CLASS} pt-8 pb-4`}>
           {heading ? (

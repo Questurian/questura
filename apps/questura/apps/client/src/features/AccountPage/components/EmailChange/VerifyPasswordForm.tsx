@@ -54,7 +54,7 @@ export default function VerifyPasswordForm({
           onClick={onCancel}
           disabled={isPending}
           className="
-            flex-1 bg-white border border-[#d7d4ce]
+            flex-1 bg-white border border-[#d6d6d3]
             text-[#4f4e4b] text-center py-3 rounded
             text-[0.88rem] font-medium transition-colors
             hover:bg-[#f0efeb]

@@ -19,7 +19,7 @@ export default function EmailChangeSuccessPage() {
             </p>
           </div>
 
-          <div className="bg-[#f7f6f2] border border-[#d7d4ce] rounded-sm p-6 480:p-8">
+          <div className="bg-[#f7f6f2] border border-[#d6d6d3] rounded-sm p-6 480:p-8">
             {/* Success Icon */}
             <div className="flex justify-center mb-6">
               <div className="flex items-center justify-center h-12 w-12 rounded-full bg-[#e8f5e9]">
@@ -41,7 +41,7 @@ export default function EmailChangeSuccessPage() {
 
             {/* New Email Display */}
             {newEmail && (
-              <div className="bg-white border border-[#e5e2dc] rounded-sm p-4 mb-5">
+              <div className="bg-white border border-[#e4e4e1] rounded-sm p-4 mb-5">
                 <p className="text-[0.82rem] text-[#6b6a68] mb-1">
                   New email address:
                 </p>
@@ -52,7 +52,7 @@ export default function EmailChangeSuccessPage() {
             )}
 
             {/* Next Steps */}
-            <div className="bg-white border border-[#e5e2dc] rounded-sm p-4 mb-6">
+            <div className="bg-white border border-[#e4e4e1] rounded-sm p-4 mb-6">
               <p className="text-[0.84rem] font-medium text-[#1A1A1A] mb-2">
                 Next steps:
               </p>

@@ -29,7 +29,7 @@ import type { PageConfig } from 'next';
 export const config: PageConfig & { unstable_runtimeJS: boolean } = { unstable_runtimeJS: false };
 
 const INK = '#1A1A1A';
-const GROUND = '#F5F0E8';
+const GROUND = '#FFFFFF';
 const ACCENT = '#3B5BDB';
 const MUTED = '#5C5A56';
 

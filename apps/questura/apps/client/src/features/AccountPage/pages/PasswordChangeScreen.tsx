@@ -126,7 +126,7 @@ export default function PasswordChangePage() {
             </p>
           </div>
 
-          <div className="bg-[#f7f6f2] border border-[#d7d4ce] rounded-sm p-6 480:p-8">
+          <div className="bg-[#f7f6f2] border border-[#d6d6d3] rounded-sm p-6 480:p-8">
             {error && (
               <div className="mb-5 p-3 bg-[#fce4ec] border border-[#f8bbd0] rounded-sm">
                 <p className="text-[0.84rem] text-[#c62828]">{error}</p>
@@ -205,7 +205,7 @@ export default function PasswordChangePage() {
                   </div>
                 )}
 
-                <div className="bg-white border border-[#e5e2dc] rounded-sm p-3.5">
+                <div className="bg-white border border-[#e4e4e1] rounded-sm p-3.5">
                   <p className="text-[0.78rem] text-[#9a9894] leading-[1.65]">
                     <strong className="text-[#6b6a68]">Password requirements:</strong>
                   </p>
@@ -247,7 +247,7 @@ export default function PasswordChangePage() {
                   onClick={() => router.push('/account')}
                   disabled={changePasswordMutation.isPending}
                   className="
-                    flex-1 bg-white border border-[#d7d4ce]
+                    flex-1 bg-white border border-[#d6d6d3]
                     text-[#4f4e4b] text-center py-3 rounded
                     text-[0.88rem] font-medium transition-colors
                     hover:bg-[#f0efeb]

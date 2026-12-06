@@ -55,7 +55,7 @@ export function CityHomepageContent({
   return createElement(
     'div',
     {
-      className: 'bg-[#f5f0e8] text-[#1a1a1a]',
+      className: 'bg-background text-[#1a1a1a]',
       'data-blocks-open-page': opensPage || undefined,
     },
     heading,

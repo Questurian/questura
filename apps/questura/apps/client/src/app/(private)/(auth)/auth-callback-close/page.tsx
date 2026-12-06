@@ -75,7 +75,7 @@ function AuthCallbackCloseContent() {
   return (
     <div className="min-h-screen flex items-center justify-center px-5">
       <div className="w-full max-w-md">
-        <div className="bg-[#f7f6f2] border border-[#d7d4ce] rounded-sm p-8 text-center">
+        <div className="bg-[#f7f6f2] border border-[#d6d6d3] rounded-sm p-8 text-center">
           <div className="inline-flex items-center justify-center w-12 h-12 bg-[#e8f5e9] rounded-full mb-4">
             {closing ? (
               <svg className="w-6 h-6 text-[#2e7d32]" fill="none" viewBox="0 0 24 24" stroke="currentColor">

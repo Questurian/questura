@@ -58,7 +58,7 @@ function GuideCard({ link }: { link: ListicleFooterLink }): JSX.Element {
   return (
     <Link href={link.href} className="group block min-w-0">
       <article className="flex min-w-0 gap-3 480:block">
-        <div className="h-[68px] w-[92px] shrink-0 overflow-hidden bg-[#e5e0d8] 480:h-auto 480:max-h-[220px] 480:w-full 480:aspect-[16/10]">
+        <div className="h-[68px] w-[92px] shrink-0 overflow-hidden bg-[#e3e3e0] 480:h-auto 480:max-h-[220px] 480:w-full 480:aspect-[16/10]">
           {link.thumbnail?.url ? (
             <ShimmerImage
               src={link.thumbnail.url}

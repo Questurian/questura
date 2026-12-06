@@ -13,7 +13,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Curated city guides, travel maps, itineraries, and local recommendations.',
     start_url: '/',
     display: 'browser',
-    background_color: '#F5F0E8',
+    background_color: '#FFFFFF',
     theme_color: '#3B5BDB',
     icons: [
       { src: '/icon.svg', type: 'image/svg+xml', sizes: 'any' },

@@ -37,7 +37,7 @@ export default function EmailChangeLayout({ step, error, onBackToAccount, childr
             </h1>
           </div>
 
-          <div className="bg-[#f7f6f2] border border-[#d7d4ce] rounded-sm p-6 480:p-8">
+          <div className="bg-[#f7f6f2] border border-[#d6d6d3] rounded-sm p-6 480:p-8">
             {error && (
               <div className="mb-5 p-3 bg-[#fce4ec] border border-[#f8bbd0] rounded-sm">
                 <p className="text-[0.84rem] text-[#c62828]">{error}</p>

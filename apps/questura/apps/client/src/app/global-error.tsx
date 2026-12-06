@@ -11,7 +11,7 @@ import { reloadForStaleBuild, shouldReloadForStaleBuild } from '@/lib/release/st
  * whole document, which is why it renders its own <html> and <body>.
  *
  * Styled inline from the foundations palette
- * (app/styles/global/foundations.css): the warm ground, ink, a paper panel and
+ * (app/styles/global/foundations.css): the white ground, ink, a paper panel and
  * the blue accent, with a hairline rule instead of a frame. Inline because the
  * stylesheet is part of what may have failed to load.
  *
@@ -20,8 +20,8 @@ import { reloadForStaleBuild, shouldReloadForStaleBuild } from '@/lib/release/st
  */
 
 const INK = '#1A1A1A';
-const GROUND = '#F5F0E8';
-const PAPER = '#EFE9DE';
+const GROUND = '#FFFFFF';
+const PAPER = '#F4F4F2';
 const ACCENT = '#3B5BDB';
 const MUTED = '#5C5A56';
 
@@ -39,7 +39,7 @@ export default function GlobalError({
     if (reloading) reloadForStaleBuild();
   }, [error, reloading]);
 
-  // The warm ground alone for the instant before the fresh page arrives.
+  // The white ground alone for the instant before the fresh page arrives.
   if (reloading) {
     return (
       <html lang="en" style={{ colorScheme: 'light' }}>

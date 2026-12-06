@@ -46,7 +46,7 @@ function AccountPasswordInput({
           required
           className="
             w-full px-3 py-2.5 pr-14 rounded-sm
-            bg-white border border-[#d7d4ce]
+            bg-white border border-[#d6d6d3]
             text-[0.84rem] text-[#1A1A1A]
             placeholder-[#9a9894]
             focus:outline-none focus:border-[#1A1A1A]
@@ -144,7 +144,7 @@ export function PasswordSection({ methods, passwordSuccess, passwordError, onCle
   const isOAuthOnly = methods?.authProvider !== 'local' && methods?.authProvider !== 'dual';
 
   return (
-    <div className="mt-5 pt-5 border-t border-[#d7d4ce] 480:mt-6 480:pt-6 768:mt-8 768:pt-8">
+    <div className="mt-5 pt-5 border-t border-[#d6d6d3] 480:mt-6 480:pt-6 768:mt-8 768:pt-8">
       <div className="flex flex-col 480:flex-row 480:justify-between 480:items-start">
         <div className="flex-1 min-w-0">
           <h3 className="font-display text-[1rem] 480:text-[1.1rem] text-[#1A1A1A] mb-1.5 768:text-[1.2rem]">
@@ -216,7 +216,7 @@ export function PasswordSection({ methods, passwordSuccess, passwordError, onCle
 
       {/* Inline add-password form for OAuth-only accounts */}
       {showForm && (
-        <form onSubmit={handleSubmit} className="mt-4 pt-4 border-t border-[#d7d4ce]">
+        <form onSubmit={handleSubmit} className="mt-4 pt-4 border-t border-[#d6d6d3]">
           {formError && (
             <div className="mb-4 p-3 bg-[#fce4ec] border border-[#f8bbd0] rounded-sm">
               <p className="text-[0.84rem] text-[#c62828]">{formError}</p>
@@ -269,7 +269,7 @@ export function PasswordSection({ methods, passwordSuccess, passwordError, onCle
               </div>
             )}
 
-            <div className="bg-white border border-[#e5e2dc] rounded-sm p-3.5">
+            <div className="bg-white border border-[#e4e4e1] rounded-sm p-3.5">
               <p className="text-[0.78rem] text-[#9a9894] leading-[1.65]">
                 <strong className="text-[#6b6a68]">Password requirements:</strong>
               </p>
@@ -309,7 +309,7 @@ export function PasswordSection({ methods, passwordSuccess, passwordError, onCle
               onClick={resetForm}
               disabled={addPasswordMutation.isPending}
               className="
-                flex-1 bg-white border border-[#d7d4ce]
+                flex-1 bg-white border border-[#d6d6d3]
                 text-[#4f4e4b] text-center py-3 rounded
                 text-[0.88rem] font-medium transition-colors
                 hover:bg-[#f0efeb]

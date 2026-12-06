@@ -774,7 +774,7 @@ html:has(.jp) {
   right: 0;
   bottom: 0;
   padding: 0 4px;
-  background: rgb(245 240 232 / 0.86);
+  background: rgb(255 255 255 / 0.86);
   color: var(--foreground);
   font-size: 13px;
   line-height: 16px;
@@ -1171,7 +1171,7 @@ html:has(.jp) {
 .jp-footer {
   padding-block: var(--jp-section);
   background: var(--foreground);
-  color: rgb(245 240 232 / 0.72);
+  color: rgb(244 244 242 / 0.72);
   font-size: 13px;
   line-height: 20px;
 }

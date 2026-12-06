@@ -17,7 +17,7 @@ export function BookmarksSection() {
   return (
     <Link
       href="/account/bookmarks"
-      className="flex items-center justify-between gap-4 rounded-sm border border-[#d7d4ce] bg-[#f7f6f2] p-4 transition-colors hover:border-[#b9b5ac] 480:p-6 768:p-8"
+      className="flex items-center justify-between gap-4 rounded-sm border border-[#d6d6d3] bg-[#f7f6f2] p-4 transition-colors hover:border-[#b9b5ac] 480:p-6 768:p-8"
     >
       <span className="flex items-center gap-3">
         <Bookmark className="size-5 text-foreground/70" strokeWidth={1.75} aria-hidden />
