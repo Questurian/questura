@@ -247,7 +247,7 @@ export function FeaturedArticlesThreeArticlePreview({
   const sectionSubheading = block.sectionSubheading?.trim() || null
 
   return (
-    <section className="bg-[#f5f0e8]" aria-label="Featured articles">
+    <section className="bg-background" aria-label="Featured articles">
       {sectionHeading ? (
         <BlockSectionHeader
           heading={sectionHeading}

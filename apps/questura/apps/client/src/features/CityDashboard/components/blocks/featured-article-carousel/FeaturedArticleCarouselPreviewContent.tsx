@@ -113,7 +113,7 @@ export function FeaturedArticleCarouselPreview({
   return (
     // Flush BlockSection: the carousel bleeds to the wrapper edge, so the
     // gutter is applied per inner element via BLOCK_GUTTER_CLASS instead.
-    <BlockSection className="py-8 bg-[#f5f0e8]" flush aria-label="Featured article carousel">
+    <BlockSection className="py-8 bg-background" flush aria-label="Featured article carousel">
       {/* Header */}
       <div className={`flex items-center justify-between gap-3 ${BLOCK_GUTTER_CLASS} mb-5`}>
         <div className="flex-1 min-w-0">
@@ -184,7 +184,7 @@ export function FeaturedArticleCarouselPreview({
         </div>
         {/* Masks the scrolled-past card tails that sit inside the gutter. Card
             images are `relative z-10`, so this has to be above them. */}
-        <div className="absolute inset-y-0 left-0 z-20 w-[var(--block-gutter)] bg-[#f5f0e8] pointer-events-none" aria-hidden="true" />
+        <div className="absolute inset-y-0 left-0 z-20 w-[var(--block-gutter)] bg-background pointer-events-none" aria-hidden="true" />
       </div>
 
       {/* Dot indicators — one per scroll page, not per item */}

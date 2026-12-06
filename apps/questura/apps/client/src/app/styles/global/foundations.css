@@ -1,5 +1,5 @@
 html {
-  background: #F5F0E8 !important;
+  background: #FFFFFF !important;
   color: #1A1A1A !important;
   /* Lock the rem root. Chrome/Firefox "font size" settings otherwise
      scale 2.9rem logo + every rem layout at different sizes. Browser
@@ -11,15 +11,15 @@ html {
 
 :root {
   /* Modernist Latin Color Palette */
-  --background: #F5F0E8;
-  --background-warm: #EDE6DA;
+  --background: #FFFFFF;
+  --background-warm: #F3F3F1;
   --foreground: #1A1A1A;
   --terracotta: #C65D3B;
   --terracotta-light: #D97B5D;
   --forest: #2D4A3E;
   --forest-light: #3D5F4E;
   --ochre: #D4A574;
-  --cream: #FAF7F2;
+  --cream: #FFFFFF;
   --charcoal: #2C2C2C;
 
   /* SITE ACCENT -- single source of truth.
@@ -35,18 +35,20 @@ html {
   --maps-listicle-accent: var(--accent);
   --maps-listicle-accent-rgb: var(--accent-rgb);
 
-  /* Editorial card surfaces. Both sit in the same warm family as --background
-     (#F5F0E8); a near-white card reads as a foreign element on this page. */
-  --paper: #EFE9DE;
+  /* Editorial card surfaces. The page is white (#FFFFFF); boxes are light
+     neutral greys a shade under it, so a box reads as a box without tinting
+     the photos and the blue accent around it. No warm creams: on white they
+     read as stained. */
+  --paper: #F4F4F2;
   --paper-accent: color-mix(in srgb, var(--accent) 9%, var(--background));
-  --maps-listicle-chip: #e4e0d8;
+  --maps-listicle-chip: #ECECEA;
 
-  /* What a photo's frame shows until the photo has fully arrived. Flat and in
-     the page's warm family, a shade under --background-warm so the frame
+  /* What a photo's frame shows until the photo has fully arrived. Flat and
+     neutral, a shade under --background-warm so the frame
      still reads as "a photo goes here". No shimmer: the photo fades in over
      it (lib/media/photoReady.ts), and a still box looks calmer than a moving
      one. The dark one is for photos on ink blocks. */
-  --photo-placeholder: #E6DDCF;
+  --photo-placeholder: #ECECEA;
   --photo-placeholder-dark: #2A2724;
 
   /* Typography */
@@ -133,7 +135,7 @@ html {
 }
 
 body {
-  background: #F5F0E8 !important;
+  background: #FFFFFF !important;
   color: #1A1A1A !important;
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
@@ -196,7 +198,7 @@ input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
-  -webkit-box-shadow: 0 0 0 1000px #F5F0E8 inset !important;
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
   -webkit-text-fill-color: #1A1A1A !important;
 }
 
@@ -344,7 +346,7 @@ html[data-identity="member"] .nav-subscribe[data-pending] {
    dark bar, whatever the reader picked, so the bar and the ink header band
    read as one black top. */
 :root {
-  --nav-bg: #F5F0E8;
+  --nav-bg: #FFFFFF;
   --nav-ink: #000000;
   --nav-wordmark: #16181b;
   --nav-subtitle: #6b6a68;
@@ -367,8 +369,8 @@ html:has([data-display-layout="dark-hero"]) .site-nav,
 html[data-nav-theme="dark"] .site-nav,
 html[data-nav-theme="dark"] .site-footer {
   --nav-bg: #16181b;
-  --nav-ink: #F5F0E8;
-  --nav-wordmark: #F5F0E8;
+  --nav-ink: #F4F4F2;
+  --nav-wordmark: #F4F4F2;
   --nav-subtitle: #a8a49c;
   --nav-link: #e8e3da;
   --nav-link-hover: var(--accent-soft);

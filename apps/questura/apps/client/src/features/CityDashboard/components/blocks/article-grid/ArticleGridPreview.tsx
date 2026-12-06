@@ -332,7 +332,7 @@ export function ArticleGridPreview({
     : 'grid grid-cols-1 768:grid-cols-2 1024:grid-cols-4 gap-x-3 gap-y-8'
 
   return (
-    <BlockSection className="py-8 bg-[#f5f0e8]" aria-label="Article grid">
+    <BlockSection className="py-8 bg-background" aria-label="Article grid">
       {heading ? <BlockSectionHeader heading={heading} subheading={subheading} className="mb-5" /> : null}
 
       <div className={gridClass}>

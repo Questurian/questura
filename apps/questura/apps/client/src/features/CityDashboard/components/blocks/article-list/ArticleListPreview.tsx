@@ -174,7 +174,7 @@ export function ArticleListPreview({
   )
 
   return (
-    <BlockSection className="bg-[#f5f0e8]" contentClassName="pb-6 pt-8" aria-label="Article list">
+    <BlockSection className="bg-background" contentClassName="pb-6 pt-8" aria-label="Article list">
         {sectionHeading ? (
           <BlockSectionHeader heading={sectionHeading} subheading={sectionSubheading} className="mb-4 pb-2" />
         ) : null}

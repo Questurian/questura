@@ -50,7 +50,7 @@ test('global-error uses only foundations colours, and no white', () => {
   for (const colour of colours) {
     assert.ok(foundations.includes(colour) || allowed.has(colour), `${colour} is not a foundations colour`)
   }
-  assert.doesNotMatch(source, /#fff\b|#ffffff|#FAF7F2|\bwhite\b/i, 'no white or near-white surfaces')
+  assert.doesNotMatch(source, /#F5F0E8|#EFE9DE|#FAF7F2/i, 'no old cream surfaces')
   assert.match(source, /#3B5BDB/i, 'the accent is the blue --accent')
 })
 

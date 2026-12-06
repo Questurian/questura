@@ -27,13 +27,13 @@ test('the 500 page ships no JavaScript', () => {
   assert.match(source, /export const config: PageConfig & \{ unstable_runtimeJS: boolean \} = \{ unstable_runtimeJS: false \};/)
 })
 
-test('the 500 page uses only foundations colours, and no white', () => {
+test('the 500 page uses only foundations colours, and no old cream', () => {
   const colours = [...source.matchAll(/#[0-9a-f]{6}\b/gi)].map((match) => match[0].toUpperCase())
   assert.ok(colours.length > 0)
   const allowed = new Set(['#5C5A56']) // the muted ink global-error.tsx also uses
   for (const colour of colours) {
     assert.ok(foundations.includes(colour) || allowed.has(colour), `${colour} is not a foundations colour`)
   }
-  assert.doesNotMatch(source, /#fff\b|#ffffff|#FAF7F2|\bwhite\b/i)
+  assert.doesNotMatch(source, /#F5F0E8|#EFE9DE|#FAF7F2/i, 'no old cream surfaces')
   assert.match(source, /#3B5BDB/i, 'the accent is the blue --accent')
 })
