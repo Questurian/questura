@@ -71,6 +71,9 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    // Scratch scripts and dumps. Gitignored (`tmp` in the repo .gitignore);
+    // not part of the server the typecheck is for.
+    "tmp"
   ]
 }
