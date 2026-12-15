@@ -94,3 +94,38 @@ export function locationKeysWithContent(
   }
   return keys
 }
+
+type HubLocationDoc = { id?: unknown; locationKey?: unknown }
+type HubHomepageDoc = {
+  location?: unknown
+  publishedPageBlocks?: unknown
+  pageBlocks?: unknown
+}
+
+/**
+ * Keys whose city or country page shows something other than "coming soon".
+ * A published item counts, and so does an enabled homepage that has blocks.
+ * An enabled homepage with no blocks does not (Mexico City, 2026-10-13): the
+ * page still renders the coming-soon fallback. A country counts once any city
+ * under it does. The sitemap and the nav menu both use this set.
+ */
+export function locationKeysShownOnHubs(
+  contentLocationKeys: Iterable<string>,
+  locations: Iterable<HubLocationDoc>,
+  homepages: Iterable<HubHomepageDoc>,
+  publishedBlocks: (homepage: HubHomepageDoc) => readonly unknown[],
+): Set<string> {
+  const locationKeyById = new Map<string, string>()
+  for (const location of locations) {
+    if (typeof location.locationKey === 'string' && location.locationKey) {
+      locationKeyById.set(String(location.id), location.locationKey)
+    }
+  }
+  const homepageKeys: string[] = []
+  for (const homepage of homepages) {
+    if (publishedBlocks(homepage).length === 0) continue
+    const key = locationKeyById.get(String(homepage.location))
+    if (key) homepageKeys.push(key)
+  }
+  return locationKeysWithContent(contentLocationKeys, homepageKeys)
+}

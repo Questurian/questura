@@ -11,6 +11,7 @@ import { BlockSection } from '@/features/CityDashboard/components/blocks/BlockSe
 import { BLOCK_TYPE } from '@/features/CityDashboard/components/blocks/blockType'
 import type { SectionPageKey } from '@/features/CityDashboard/lib/fetchCityHomepage'
 import { getPublicBaseUrl } from '@/lib/seo/publicBaseUrl'
+import { SITE_SHARE_IMAGE, withShareImage } from '@/lib/seo/siteShareCard'
 
 import { buildSectionPageJsonLd, sectionPageShareImage } from './lib/sectionPageJsonLd'
 import { SECTION_PAGES, sectionPageMetadata, type SectionKey, type SectionPageCopy } from './lib/sectionPages'
@@ -26,13 +27,7 @@ export async function sectionPageMetadataFor(page: SectionPageKey): Promise<Meta
   const copy = SECTION_PAGES[page]
   const metadata = sectionPageMetadata(copy)
   const image = sectionPageShareImage(curatedHomepage(await fetchSectionPage(page))?.pageBlocks ?? [])
-  if (!image) return metadata
-
-  return {
-    ...metadata,
-    openGraph: { ...metadata.openGraph, images: [image] },
-    twitter: { card: 'summary_large_image', images: [image.url] },
-  }
+  return withShareImage(metadata, image ?? SITE_SHARE_IMAGE)
 }
 
 /**

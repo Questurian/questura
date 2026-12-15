@@ -11,7 +11,7 @@ import { LocationComingSoon } from '@/features/search/components/LocationComingS
 import { LocationContentList } from '@/features/search/components/LocationContentList';
 import { fetchLocationContent } from '@/features/search/lib/fetchSearch';
 import { LIMA_HREF } from '@/lib/routing/peruLaunch';
-import { SITE_SHARE_IMAGE } from '@/lib/seo/siteShareCard';
+import { withShareImage } from '@/lib/seo/siteShareCard';
 import { cityParams } from '@/lib/routing/publicRouteParams';
 import { publicUrlIndex } from '@/lib/routing/publicStaticParams';
 
@@ -71,7 +71,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locationLabel =
     homepage?.location?.label ?? content?.location.label ?? fallbackLabel;
 
-  return {
+  return withShareImage({
     title: `${locationLabel} — Questurian`,
     description: `Questurian's ${locationLabel} travel guides: where to stay, where to eat and drink, maps of the places worth your time, and itineraries day by day.`,
     alternates: { canonical: `/${country}/${city}` },
@@ -80,11 +80,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: 'Questurian',
       title: `${locationLabel} — Questurian`,
       url: `/${country}/${city}`,
-      // Lima uses the site card (lib/seo/siteShareCard.ts); other cities have
-      // no picture of their own yet.
-      ...(`/${country}/${city}` === LIMA_HREF ? { images: [SITE_SHARE_IMAGE] } : {}),
     },
-  };
+  });
 }
 
 export default async function CityPage({ params }: Props) {

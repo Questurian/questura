@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
-import { LIMA_HREF } from '@/lib/routing/peruLaunch'
-import { SITE_SHARE_IMAGE } from '@/lib/seo/siteShareCard'
+import { withShareImage } from '@/lib/seo/siteShareCard'
 import {
   fetchNeighborhoodHomepage,
 } from '@/features/CityDashboard'
@@ -43,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       .split('-')
       .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
       .join(' ')
-    return {
+    return withShareImage({
       title: `${label} — Questurian`,
       description: `Your Questurian guide to ${label}.`,
       alternates: { canonical: `/${country}/${city}/${category}` },
@@ -52,9 +51,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         siteName: 'Questurian',
         title: `${label} — Questurian`,
         url: `/${country}/${city}/${category}`,
-        ...(`/${country}/${city}` === LIMA_HREF ? { images: [SITE_SHARE_IMAGE] } : {}),
       },
-    }
+    })
   }
   return buildArticleMetadataByPath({
     path: buildPath(country, city, category),

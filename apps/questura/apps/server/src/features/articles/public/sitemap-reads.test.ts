@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 
 import { TYPE_TO_COLLECTION } from './scope'
-import { AUTHOR_TABLES, authorsWithPublishedContent, locationKeysWithContent, readAllPages } from './sitemap-reads'
+import { AUTHOR_TABLES, authorsWithPublishedContent, locationKeysShownOnHubs, locationKeysWithContent, readAllPages } from './sitemap-reads'
 
 function pagedFind(total: number) {
   return vi.fn(async (args: Record<string, unknown>) => {
@@ -75,5 +75,32 @@ describe('locationKeysWithContent', () => {
     expect(keys.has('brazil')).toBe(false)
     expect(keys.has('brazil|sao-paulo')).toBe(false)
     expect(keys.has('')).toBe(false)
+  })
+})
+
+describe('locationKeysShownOnHubs', () => {
+  const locations = [
+    { id: 1, locationKey: 'mexico|mexico-city' },
+    { id: 2, locationKey: 'colombia|medellin' },
+  ]
+
+  function blocksOf(doc: { publishedPageBlocks?: unknown }): readonly unknown[] {
+    return Array.isArray(doc.publishedPageBlocks) ? doc.publishedPageBlocks : []
+  }
+
+  it('ignores an enabled homepage that has no blocks', () => {
+    const keys = locationKeysShownOnHubs([], locations, [{ location: 1, publishedPageBlocks: [] }], blocksOf)
+    expect(keys.has('mexico')).toBe(false)
+    expect(keys.has('mexico|mexico-city')).toBe(false)
+  })
+
+  it('counts a homepage with blocks, and a published guide, and their countries', () => {
+    const keys = locationKeysShownOnHubs(
+      ['peru|lima'],
+      locations,
+      [{ location: 2, publishedPageBlocks: [{ blockType: 'article-list' }] }],
+      blocksOf,
+    )
+    expect([...keys].sort()).toEqual(['colombia', 'colombia|medellin', 'peru', 'peru|lima'])
   })
 })
