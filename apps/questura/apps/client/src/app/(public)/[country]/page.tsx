@@ -9,6 +9,7 @@ import { fetchLocationContent } from '@/features/search/lib/fetchSearch'
 import { isLocationSlug } from '@/lib/routing/locationSlug'
 import { countryParams } from '@/lib/routing/publicRouteParams'
 import { publicUrlIndex } from '@/lib/routing/publicStaticParams'
+import { withShareImage } from '@/lib/seo/siteShareCard'
 
 const CONTENT_PAGE_SIZE = 50
 
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const countryName = data.country.name ?? data.country.slug
 
-  return {
+  return withShareImage({
     title: `${countryName} City Guides - Questurian`,
     description: `Browse Questurian city guides for ${countryName}.`,
     alternates: { canonical: `/${data.country.slug}` },
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${countryName} City Guides - Questurian`,
       url: `/${data.country.slug}`,
     },
-  }
+  })
 }
 
 export default async function CountryHubPage({ params }: Props) {

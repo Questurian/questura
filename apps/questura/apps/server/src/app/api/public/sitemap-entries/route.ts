@@ -4,7 +4,7 @@ import { getPayload } from 'payload'
 import config from '@/payload.config'
 import { publicRead } from '@/shared/http/public-read'
 import { DEFAULT_LANG } from '@/shared/i18n/languageField'
-import { authorsWithPublishedContent, locationKeysWithContent, readAllPages } from '@/features/articles/public/sitemap-reads'
+import { authorsWithPublishedContent, locationKeysShownOnHubs, readAllPages } from '@/features/articles/public/sitemap-reads'
 import type { ArticleTypeKey } from '@/features/articles/public/scope'
 import { getPublishedPageBlocks } from '@/features/homepage-featured-content/location-homepages/lib/persistence'
 import type { LocationHomepageDoc } from '@/features/homepage-featured-content/resolve-page-blocks/types/resolve-page-blocks.types'
@@ -76,22 +76,18 @@ export async function GET(req: Request) {
         }),
       ])
 
-      const locationKeyById = new Map<string, string>()
-      for (const raw of [...countries, ...cities]) {
-        const location = raw as unknown as Record<string, unknown>
-        if (typeof location.locationKey === 'string') locationKeyById.set(String(location.id), location.locationKey)
-      }
-      const withContent = locationKeysWithContent(
+      const withContent = locationKeysShownOnHubs(
         [articles, maps, itineraries].flatMap((docs) =>
-          docs.map((doc) => (doc as unknown as Record<string, unknown>).location).filter((key): key is string => typeof key === 'string'),
+          docs.flatMap((doc) => {
+            const location = (doc as { location?: unknown }).location
+            return typeof location === 'string' ? [location] : []
+          }),
         ),
+        [...countries, ...cities],
+        homepages,
         // An enabled homepage with no blocks renders the "coming soon" fallback
         // (/mexico/mexico-city, 2026-10-13), so it does not count.
-        homepages.flatMap((doc) => {
-          if (getPublishedPageBlocks(doc as unknown as LocationHomepageDoc).length === 0) return []
-          const key = locationKeyById.get(String((doc as unknown as Record<string, unknown>).location))
-          return key ? [key] : []
-        }),
+        (doc) => getPublishedPageBlocks(doc as unknown as LocationHomepageDoc),
       )
 
       const hubEntries: HubEntry[] = []

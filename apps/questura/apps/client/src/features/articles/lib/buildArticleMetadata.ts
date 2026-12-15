@@ -6,6 +6,7 @@ import type { ArticleScope, ArticleTypeKey } from './articleScope'
 import { articleHrefForScope } from './articleScope'
 import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
 import { getPublicBaseUrl } from '@/lib/seo/publicBaseUrl'
+import { withShareImage } from '@/lib/seo/siteShareCard'
 
 const PUBLIC_BASE_URL = getPublicBaseUrl()
 
@@ -162,7 +163,7 @@ export function buildArticleIndexMetadata({
   const title = articleIndexTitle(scope, type, page)
   const description = articleIndexDescription(scope, type)
 
-  return {
+  return withShareImage({
     title,
     description,
     alternates: {
@@ -170,5 +171,5 @@ export function buildArticleIndexMetadata({
       languages: buildLanguageAlternates(DEFAULT_LOCALE, canonical),
     },
     openGraph: { type: 'website', siteName: 'Questurian', title, description, url: canonical },
-  }
+  })
 }

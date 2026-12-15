@@ -1,3 +1,5 @@
+import { locationKeysWithContent } from '@/features/articles/public/sitemap-reads'
+
 import { resolveCountryCode } from './countryCode'
 
 export type LocationMenuLevel = 'country' | 'city' | 'neighborhood'
@@ -33,8 +35,10 @@ export type PublicLocationMenuResponse = {
 }
 
 /**
- * Countries left out of the nav by owner choice. Their pages stay online and
- * reachable by URL; only the menu skips them. Match by country slug.
+ * Countries left out of the nav by owner choice (PR #84). Their pages stay
+ * online and reachable by URL; only the menu skips them. Match by country slug.
+ * Separate from the content rule: an empty city elsewhere returns once it has
+ * a guide, and these two stay out either way.
  */
 export const MENU_HIDDEN_COUNTRIES: ReadonlySet<string> = new Set(['brazil', 'panama'])
 
@@ -80,17 +84,27 @@ function ensureCountry(
   return country
 }
 
+/**
+ * Nav destinations that have a public page with content.
+ *
+ * `contentLocationKeys` is the same set the sitemap uses (`peru`, `peru|lima`):
+ * a published guide at or under the place, or an enabled homepage that has
+ * blocks. Empty city and country pages stay reachable by URL and out of the
+ * menu until then. A country appears when it, or any city under it, counts.
+ */
 export function buildPublicLocationMenu(
   countryDocs: LocationMenuLocationDoc[],
   cityDocs: LocationMenuLocationDoc[],
+  contentLocationKeys: Iterable<string>,
 ): PublicLocationMenuResponse {
+  const shown = locationKeysWithContent(contentLocationKeys)
   const countriesByKey = new Map<string, PublicLocationMenuCountry>()
 
   for (const doc of countryDocs) {
     if (doc.level !== 'country') continue
 
     const key = stringOrNull(doc.locationKey) ?? countrySlug(doc)
-    if (!key) continue
+    if (!key || !shown.has(key.toLowerCase())) continue
 
     const label = countryLabel(doc, key)
     ensureCountry(countriesByKey, key, label, resolveCountryCode(label, countrySlug(doc), key))
@@ -102,7 +116,7 @@ export function buildPublicLocationMenu(
     const key = stringOrNull(location.locationKey)
     const country = countrySlug(location)
     const city = citySlug(location)
-    if (!key || !country || !city) continue
+    if (!key || !country || !city || !shown.has(key.toLowerCase())) continue
 
     const countryLabelText = countryLabel(location, country)
     const countryItem = ensureCountry(

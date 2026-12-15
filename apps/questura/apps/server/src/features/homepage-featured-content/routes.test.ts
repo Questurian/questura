@@ -213,7 +213,11 @@ describe('location homepage routes', () => {
               cityName: 'Lima',
             },
           ],
-        }),
+        })
+        .mockResolvedValueOnce({ docs: [{ location: 'peru|lima' }] })
+        .mockResolvedValueOnce({ docs: [] })
+        .mockResolvedValueOnce({ docs: [] })
+        .mockResolvedValueOnce({ docs: [] }),
     }
     vi.mocked(getPayload).mockResolvedValue(payload as never)
 
@@ -226,6 +230,81 @@ describe('location homepage routes', () => {
     expect(response.status).toBe(200)
     expect(response.headers.get('access-control-allow-origin')).toBe('http://localhost:3000')
     expect(data.countries).toEqual([
+      {
+        locationKey: 'peru',
+        label: 'Peru',
+        countryCode: 'PE',
+        href: '/peru',
+        cities: [{ locationKey: 'peru|lima', label: 'Lima', href: '/peru/lima' }],
+      },
+    ])
+  })
+
+  it('omits empty cities and countries, and keeps a city whose homepage has blocks', async () => {
+    const payload = {
+      find: vi.fn()
+        .mockResolvedValueOnce({
+          docs: [
+            { id: 1, locationKey: 'mexico', level: 'country', countryName: 'Mexico' },
+            { id: 2, locationKey: 'brazil', level: 'country', countryName: 'Brazil' },
+            { id: 3, locationKey: 'peru', level: 'country', countryName: 'Peru' },
+          ],
+        })
+        .mockResolvedValueOnce({
+          docs: [
+            {
+              id: 11,
+              locationKey: 'mexico|mexico-city',
+              level: 'city',
+              country: 'mexico',
+              city: 'mexico-city',
+              countryName: 'Mexico',
+              cityName: 'Mexico City',
+            },
+            {
+              id: 12,
+              locationKey: 'brazil|rio-de-janeiro',
+              level: 'city',
+              country: 'brazil',
+              city: 'rio-de-janeiro',
+              countryName: 'Brazil',
+              cityName: 'Rio de Janeiro',
+            },
+            {
+              id: 10,
+              locationKey: 'peru|lima',
+              level: 'city',
+              country: 'peru',
+              city: 'lima',
+              countryName: 'Peru',
+              cityName: 'Lima',
+            },
+          ],
+        })
+        .mockResolvedValueOnce({ docs: [{ location: 'peru|lima' }] })
+        .mockResolvedValueOnce({ docs: [] })
+        .mockResolvedValueOnce({ docs: [] })
+        .mockResolvedValueOnce({
+          docs: [{ location: 11, publishedPageBlocks: [{ blockType: 'article-list' }] }],
+        }),
+    }
+    vi.mocked(getPayload).mockResolvedValue(payload as never)
+
+    const response = await getPublicLocationMenu(new Request(
+      'http://localhost:4000/api/public/locations/menu',
+      { headers: { origin: 'http://localhost:3000' } },
+    ) as never)
+    const data = await response.json()
+
+    expect(response.status).toBe(200)
+    expect(data.countries).toEqual([
+      {
+        locationKey: 'mexico',
+        label: 'Mexico',
+        countryCode: 'MX',
+        href: '/mexico',
+        cities: [{ locationKey: 'mexico|mexico-city', label: 'Mexico City', href: '/mexico/mexico-city' }],
+      },
       {
         locationKey: 'peru',
         label: 'Peru',

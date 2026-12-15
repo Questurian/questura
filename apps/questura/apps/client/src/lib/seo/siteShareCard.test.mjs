@@ -39,3 +39,20 @@ test('the root layout sets no share image: pages opt in to the site card', () =>
   assert.match(layout, /openGraph: \{ type: "website", siteName: "Questurian"/)
   assert.doesNotMatch(layout, /SITE_SHARE_IMAGE|images:/)
 })
+
+test('city, country, list, and section pages fall back to the site card', () => {
+  const sources = [
+    'src/app/(public)/[country]/page.tsx',
+    'src/app/(public)/[country]/[city]/page.tsx',
+    'src/app/(public)/[country]/[city]/[category]/page.tsx',
+    'src/app/(public)/newsletters/page.tsx',
+    'src/features/articles/lib/buildArticleMetadata.ts',
+    'src/features/sections/SectionPage.tsx',
+  ]
+  for (const path of sources) {
+    const source = readFileSync(client(path), 'utf8')
+    assert.match(source, /withShareImage/, `${path} does not use the site share card`)
+  }
+  const section = readFileSync(client('src/features/sections/SectionPage.tsx'), 'utf8')
+  assert.match(section, /image \?\? SITE_SHARE_IMAGE/)
+})
